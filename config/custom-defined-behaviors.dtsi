@@ -1,7 +1,327 @@
-// Custom Defined Behaviors
-// Вставляется в поле "Custom Defined Behaviors" в MoErgo Layout Editor.
-// Инжектится ВНУТРИ root-нод — определяй behaviors в блоке behaviors { }.
+#define DIFFICULTY_LEVEL 4
+
+//////////////////////////////////////////////////////////////////////////////
 //
-// Пример (mod-morph): см. README.md
+// Sunaku's Keymap v41 -- "Glorious Engrammer"
+// - https://github.com/sunaku/glove80-keymaps
 //
-// (пока пусто — сюда пришлю содержимое из редактора)
+//////////////////////////////////////////////////////////////////////////////
+
+//
+// OPERATING_SYSTEM defines which operating system you intend to use
+// with this keymap, because shortcuts vary across operating systems.
+//
+// - https://zmk.dev/docs/codes
+// - https://en.wikipedia.org/wiki/Table_of_keyboard_shortcuts
+//
+// This setting also affects the UNICODE() function defined below, as
+// each OS has different shortcuts for typing Unicode hex characters.
+//
+// NOTE: You may need to enable Unicode hexadecimal input in your OS:
+// - (macOS) https://uknowit.uwgb.edu/page.php?id=22623
+//     and   https://github.com/ldanet/unicode-hex-input-fix
+// - (Linux) https://help.ubuntu.com/stable/ubuntu-help/tips-specialchars.html.en#ctrlshiftu
+// - (Windows) https://github.com/samhocevar/wincompose
+//
+// Specifically, Windows users should be running the WinCompose tool,
+// which lets you type Unicode characters via hexadecimal codepoints.
+//
+#ifndef OPERATING_SYSTEM
+//#define OPERATING_SYSTEM 'L' // linux
+#define OPERATING_SYSTEM 'M' // macos
+//#define OPERATING_SYSTEM 'W' // windows
+#endif
+#if OPERATING_SYSTEM == 'M'
+  #define _C      LG
+  #define _A_TAB  LGUI
+  #define _G_TAB  LALT
+  #define _REDO   _C(LS(Z))
+  #define _POWER  K_POWER
+  #define _W      LA
+  #define _HOME   _C(LEFT)
+  #define _END    _C(RIGHT)
+  #define _EMOJI  LG(LC(SPACE))
+#else
+  #define _C      LC
+  #define _A_TAB  LALT
+  #define _G_TAB  LGUI
+  #define _REDO   _C(Y)
+  #define _POWER  C_POWER
+  #define _W      _C
+  #define _HOME   HOME
+  #define _END    END
+  #define _EMOJI  LG(DOT)
+#endif
+#define _SLEEP      C_SLEEP
+#if OPERATING_SYSTEM == 'W'
+  #define _LOCK   LG(L)
+#elif OPERATING_SYSTEM == 'M'
+  #define _LOCK   _C(LC(Q))
+#elif OPERATING_SYSTEM == 'L'
+  #define _LOCK   K_LOCK
+#endif
+#define _UNDO       _C(Z)
+#define _CUT        _C(X)
+#define _COPY       _C(C)
+#define _PASTE      _C(V)
+#define _FIND       _C(F)
+#define _FIND_NEXT  _C(G)
+#define _FIND_PREV  _C(LS(G))
+#define _FORWARD  _C(RBKT)
+#define _BACKWARD  _C(LBKT)
+
+behaviors {
+  //////////////////////////////////////////////////////////////////////////
+  //
+  // Miryoku layers and home row mods (ported from my QMK endgame)
+  // - https://sunaku.github.io/home-row-mods.html#porting-to-zmk
+  // - https://github.com/urob/zmk-config#timeless-homerow-mods
+  //
+  //////////////////////////////////////////////////////////////////////////
+
+  //
+  // DIFFICULTY_LEVEL specifies your level of expertise with this keymap.
+  // It's meant to help newcomers gradually work their way up to mastery.
+  //
+  // #define DIFFICULTY_LEVEL 1 // novice (500ms)
+  // #define DIFFICULTY_LEVEL 2 // slower (400ms)
+  // #define DIFFICULTY_LEVEL 3 // normal (300ms)
+  // #define DIFFICULTY_LEVEL 4 // faster (200ms)
+  // #define DIFFICULTY_LEVEL 5 // expert (100ms)
+  //
+  // You can disable this setting by omitting it or assigning a `0` zero,
+  // in which case it will default to my personal set of time thresholds.
+  //
+  // #define DIFFICULTY_LEVEL 0 // sunaku (150ms)
+  //
+  // No matter what difficulty level you choose, you can always override
+  // any settings in this keymap at the beginning of this configuration.
+  //
+  #ifdef DIFFICULTY_LEVEL
+    #if DIFFICULTY_LEVEL > 0 && DIFFICULTY_LEVEL < 6
+      #ifndef TAPPING_RESOLUTION
+        #define TAPPING_RESOLUTION ((6 - DIFFICULTY_LEVEL) * 100)
+      #endif
+    #endif
+  #endif
+
+  //
+  // TAPPING_RESOLUTION specifies the maximum speed at which the keyboard
+  // confuses your taps as being holds when you type on home row mod keys.
+  // When you lower this value, the same confusion should still occur; but
+  // when you raise this value, you should be able to type normally again.
+  //
+  #ifndef TAPPING_RESOLUTION
+  #define TAPPING_RESOLUTION 150
+  #endif
+
+  //
+  // THUMB_HOLDING_TYPE defines the flavor of ZMK hold-tap behavior to use
+  // for the thumbs (which are assigned to 6 layers in the Miryoku system).
+  //
+  // NOTE: The "balanced" flavor of ZMK hold-tap provides instant modifier
+  // activation for the symbol layer (if the tapped symbol key is released
+  // while the thumb layer key is still held down) for quicker programming.
+  //
+  #ifndef THUMB_HOLDING_TYPE
+  #define THUMB_HOLDING_TYPE "balanced"
+  #endif
+
+  //
+  // THUMB_HOLDING_TIME defines how long you need to hold (milliseconds)
+  // a thumb key to activate a layer.  Shorter holds are treated as taps.
+  //
+  #ifndef THUMB_HOLDING_TIME
+  #define THUMB_HOLDING_TIME (TAPPING_RESOLUTION + 50)
+  #endif
+
+  //
+  // THUMB_REPEAT_DECAY defines how much time you have left (milliseconds)
+  // after tapping a key to hold it again in order to make it auto-repeat.
+  //
+  #ifndef THUMB_REPEAT_DECAY
+  #define THUMB_REPEAT_DECAY (TAPPING_RESOLUTION + 150)
+  #endif // "tap then hold" for key auto-repeat
+
+  //
+  // SPACE_HOLDING_TYPE defines the flavor of ZMK hold-tap behavior to use
+  // for spacebar (assigned to the right thumb's home position by default).
+  //
+  #ifndef SPACE_HOLDING_TYPE
+  #define SPACE_HOLDING_TYPE THUMB_HOLDING_TYPE
+  #endif
+
+  // SPACE_HOLDING_TIME defines how long you need to hold (milliseconds)
+  // the space thumb key to activate.  Shorter holds are treated as taps.
+  //
+  #ifndef SPACE_HOLDING_TIME
+  #define SPACE_HOLDING_TIME (TAPPING_RESOLUTION + 20)
+  #endif
+
+  //
+  // SPACE_REPEAT_DECAY defines how much time you have left (milliseconds)
+  // after tapping a key to hold it again in order to make it auto-repeat.
+  //
+  #ifndef SPACE_REPEAT_DECAY
+  #define SPACE_REPEAT_DECAY TAPPING_RESOLUTION
+  #endif
+
+  //////////////////////////////////////////////////////////////////////////
+  //
+  // Approximation of Pascal Getreuer's Select Word macro from QMK
+  // - https://getreuer.info/posts/keyboards/select-word/index.html
+  //
+  //////////////////////////////////////////////////////////////////////////
+
+  //
+  // SELECT_WORD_DELAY defines how long the macro waits (milliseconds)
+  // after moving the cursor before it selects a word.  A larger delay
+  // may allow the macro to move to the next word upon each invocation.
+  //
+  #ifndef SELECT_WORD_DELAY
+  #define SELECT_WORD_DELAY 1
+  #endif
+
+  #define select_all kp _C(A)
+
+  ZMK_MACRO(select_none,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp DOWN &kp UP &kp RIGHT &kp LEFT>;
+  )
+
+  //
+  // select a word (jumps to next word upon each successive invocation)
+  //
+  select_word: select_word {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&select_word_right>, <&select_word_left>;
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+  };
+   ZMK_MACRO(select_word_right,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _W(RIGHT) &kp _W(LEFT) &kp _W(LS(RIGHT))>;
+  )
+  ZMK_MACRO(select_word_left,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _W(LEFT) &kp _W(RIGHT) &kp _W(LS(LEFT))>;
+  )
+
+  //
+  // extend current selection by one word
+  //
+  extend_word: extend_word {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&extend_word_right>, <&extend_word_left>;
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+  };
+  ZMK_MACRO(extend_word_right,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _W(LS(RIGHT))>;
+  )
+  ZMK_MACRO(extend_word_left,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _W(LS(LEFT))>;
+  )
+
+  //
+  // select current line
+  //
+  select_line: select_line {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&select_line_right>, <&select_line_left>;
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+  };
+  ZMK_MACRO(select_line_right,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _HOME &kp LS(_END)>;
+  )
+  ZMK_MACRO(select_line_left,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp _END &kp LS(_HOME)>;
+  )
+
+  //
+  // extend current selection by one line
+  //
+  extend_line: extend_line {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&extend_line_right>, <&extend_line_left>;
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+  };
+  ZMK_MACRO(extend_line_right,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp LS(DOWN) &kp LS(_END)>;
+  )
+  ZMK_MACRO(extend_line_left,
+    wait-ms = <SELECT_WORD_DELAY>;
+    tap-ms = <SELECT_WORD_DELAY>;
+    bindings = <&kp LS(UP) &kp LS(_HOME)>;
+  )
+
+  htr: hold_tap_repeat {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = SPACE_HOLDING_TYPE;
+    tapping-term-ms = <SPACE_HOLDING_TIME>;
+    quick-tap-ms = <SPACE_REPEAT_DECAY>; // enable repeat
+    #binding-cells = <2>;
+    bindings = <&mo>, <&kp>;
+    #ifdef SPACE_FORGIVENESS
+    retro-tap; // tap on standalone hold
+    #endif
+  };
+
+  // My own behaviors
+
+  ZMK_MACRO(switch_lang,
+    wait-ms = <0>;
+    bindings = <&kp LG(SPACE)>;
+  )
+
+  lang_emoji_switch: lang_emoji_switch {
+    compatible = "zmk,behavior-tap-dance";
+      #binding-cells = <0>;
+      bindings = <&switch_lang>, <&emoji>;
+  };
+  lang_emoji_spotlight: behavior_hold_tap {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      flavor = "tap-preferred";
+      tapping-term-ms = <500>;
+      quick-tap-ms = <200>;
+      require-prior-idle-ms = <200>;
+      bindings = <&spotlight>, <&switch_lang>;
+  };
+  skq: sticky_key_quick_release {
+    compatible = "zmk,behavior-sticky-key";
+    label = "STICKY_KEY_QUICK_RELEASE";
+      #binding-cells = <1>;
+      bindings = <&kp>;
+      release-after-ms = <1000>;
+      quick-release;
+  };
+  shift_double: shift_double {
+    compatible = "zmk,behavior-macro";
+    #binding-cells = <0>;
+    bindings = <
+      &kp LSHIFT
+      &kp LSHIFT
+    >;
+  };
+  shift_flexible: shift_flexible {
+    compatible = "zmk,behavior-tap-dance";
+    #binding-cells = <0>;
+    bindings = <&skq LSHIFT>, <&shift_double>;
+  };
+};
