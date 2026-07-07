@@ -1,0 +1,7 @@
+// Custom Defined Behaviors
+// Вставляется в поле "Custom Defined Behaviors" в MoErgo Layout Editor.
+// Инжектится ВНУТРИ root-нод — определяй behaviors в блоке behaviors { }.
+//
+// Пример (mod-morph): см. README.md
+//
+// (пока пусто — сюда пришлю содержимое из редактора)
