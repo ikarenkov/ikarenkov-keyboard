@@ -75,6 +75,7 @@
       //
       #define RGB_DULL_GRN  0x00ff68 // #00ff68
       #define RGB_LILAC     0x6b1fce // #6b1fce
+      #define RGB_DIM       0x101010 // #101010
 
       //
       // underglow for the colors above
@@ -101,6 +102,7 @@
       #define ________  &ug RGB_BLACK
       #define DULL_GRN  &ug RGB_DULL_GRN
       #define LILAC     &ug RGB_LILAC
+      #define DIM       &ug RGB_DIM
 
      #define LETTER     AZURE
      #define UG_SPACE      WHITE
@@ -111,6 +113,11 @@
      #define UG_DEL      RED
      #define UG_SYM      TEAL
      #define UG_F        BLUE
+     #define UG_CTRL     MAGENTA
+     #define UG_ALT      CYAN
+     #define UG_GUI      GREEN
+     #define UG_SHIFT    YELLOW
+     #define UG_MOVEMENT DULL_GRN
 
 
 
@@ -155,8 +162,8 @@
              UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                         UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM
              UG_TAB   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
                 RED   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
-             LETTER   LETTER   LETTER   LETTER   LETTER   LETTER   LILAC    LILAC  MAGENTA   MAGENTA    LILAC    GREEN   LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
-          ________    UG_TAB   UG_TAB   UG_NAV   UG_NAV         UGSL_BAS UG_SPACE  UGCL_BAS   UG_DEL   UG_DEL UG_SPACE            UG_NAV   UG_NAV   LETTER   UG_NAV   UG_NAV
+             LETTER   LETTER   LETTER   LETTER   LETTER   LETTER   UG_GUI   UG_ALT  UG_CTRL   MAGENTA    LILAC    GREEN   LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
+          ________  UG_SHIFT   UG_TAB   UG_NAV   UG_NAV         UGSL_BAS UG_SPACE  UGCL_BAS   UG_DEL   UG_DEL UG_SPACE            UG_NAV   UG_NAV   LETTER   UG_NAV   UG_NAV
         >;
         layer-id = <0>;
       };
@@ -166,8 +173,8 @@
         bindings = <
           ________ ________ ________ ________ ________                                                                          ________ ________ ________ ________ ________
           ________     UG_F     UG_F     UG_F     UG_F   UG_NAV                                                            TEAL ________ CHARTRSE     GOLD     GOLD ________
-          ________ ________ ________   LETTER ________   UG_NAV                                                            TEAL   LETTER   LETTER   LETTER     GOLD UGSL_SYS
-          ________ ________   LETTER   LETTER   LETTER   UG_NAV                                                            GOLD   LETTER   LETTER   LETTER     GOLD UGNL_SYS
+          ________   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                          UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM UGSL_SYS
+          ________    AZURE    AZURE    AZURE    AZURE   UG_NAV                                                            GOLD UG_SHIFT   UG_GUI   UG_ALT  UG_CTRL UGNL_SYS
           UGCL_SYS     BLUE     BLUE     BLUE     BLUE SPRINGRN    LILAC    LILAC    RED            RED    LILAC    LILAC  GOLD   LETTER   LETTER   LETTER    GREEN ________
           ________     BLUE     BLUE     BLUE     BLUE             LILAC    LILAC    CYAN          CYAN    LILAC    LILAC         LETTER   LETTER ________    GREEN ________
         >;
@@ -307,7 +314,7 @@
           ________ ________ ________ ________ ________                                                                          ________ ________ ________ ________ ________
           ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
           ________ YELLOW   ________ ________ ________ ________                                                        ________ ________ ________ ________   YELLOW ________
-          ________ MAGENTA  CYAN     GREEN    YELLOW   ________                                                        ________    AZURE    AZURE    AZURE    AZURE ________
+          ________ UG_CTRL  UG_ALT   UG_GUI   UG_SHIFT ________                                                        ________    AZURE    AZURE    AZURE    AZURE ________
           ________ ________ ________ ________ ________ ________ ________ ________ RED       ________ ________ ________ ________     TEAL     TEAL     TEAL     TEAL ________
           ________ ________ ________ ________ ________          DULL_GRN ________ ________  ________ ________ ________          ________ ________ ________ ________ ________
         >;
@@ -458,14 +465,28 @@
       #ifdef LAYER_Gaming
       Gaming {
         bindings = <
-          ORANGE   ________ ________ ________ ________                                                                          ________ ________ ________ ________ ________
-          ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
-          ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
-          ________ ________ ________ AZURE    ________ ________                                                        ________ ________ ________ ________ ________ ________
-          ________ YELLOW   AZURE    AZURE    AZURE    ________ YELLOW   CYAN     RED         ORANGE    AZURE ________ ________ ________ ________ ________ ________ ________
-          ________ GREEN    ________ ________ ________          ________ GREEN    RED          AZURE    AZURE    AZURE          ________ ________ ________ ________ ________
+               RED      DIM      DIM      DIM ________                                                                             PINK     PINK     PINK     PINK     PINK
+               DIM     PINK     PINK     PINK     PINK     PINK                                                            PINK     PINK     PINK     PINK     PINK     PINK
+               DIM     PINK     PINK     PINK     PINK     PINK                                                            DIM      DIM      DIM      DIM      DIM     PINK
+               RED   UG_TAB      DIM UG_MOVEMENT     DIM      DIM                                                            DIM      DIM      DIM      DIM ________ ________
+           UG_GUI UG_SHIFT UG_MOVEMENT UG_MOVEMENT UG_MOVEMENT     DIM      DIM      DIM      DIM   ORANGE UG_MOVEMENT ________      DIM      DIM ________ ________ ________ ________
+          ________ UG_CTRL      DIM      DIM      DIM               DIM UG_MOVEMENT   UG_ALT UG_MOVEMENT UG_MOVEMENT UG_MOVEMENT          ________ ________ ________ ________ ________
         >;
         layer-id = <LAYER_Gaming>;
+      };
+      #endif
+
+      #ifdef LAYER_Magic
+      Magic {
+        bindings = <
+          ORANGE   ________ ________ ________ ________                                                                          ________ ________ ________ ________   ORANGE
+          ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
+          ________     GOLD     GOLD     GOLD     GOLD     GOLD                                                        ________ ________ ________ ________ ________ ________
+               RED     GOLD     GOLD     GOLD     GOLD     GOLD                                                        ________ ________ ________ ________ ________        RED
+               RED ________ ________ ________ ________ ________     BLUE     BLUE ________ ________ ________ ________ ________ ________ ________ ________ ________        RED
+          ________ ________ ________ ________ ________              BLUE     BLUE     CYAN ________ ________ ________          ________ ________ ________ ________ ________
+        >;
+        layer-id = <LAYER_Magic>;
       };
       #endif
 

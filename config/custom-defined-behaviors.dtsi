@@ -2,8 +2,24 @@
 
 //////////////////////////////////////////////////////////////////////////////
 //
-// Sunaku's Keymap v41 -- "Glorious Engrammer"
+// Sunaku's Keymap v52 -- "Glorious Engrammer"
 // - https://github.com/sunaku/glove80-keymaps
+//
+// This file has two clearly marked sections:
+//   1. UPSTREAM  -- adapted from sunaku's template. Kept in sync with his
+//      repo where practical. Local deviations from his defaults (timing
+//      tweaks etc.) are marked "LOCAL OVERRIDE" inline -- that's expected,
+//      not drift to fix.
+//   2. CUSTOM    -- Igor's own behaviors, not from sunaku at all.
+//
+// Deliberately NOT pulled in from v52 yet (gradual migration, one step at
+// a time -- next up is the Cursor layer, then more):
+//   - the full home-row-mods subsystem (homey_*, PINKY_FINGER_MOD etc.)
+//   - World/Emoji Unicode macro generator (world_*, emoji_*)
+//   - thumb/stumb/crumb/space/parang_left/parang_right/sticky_key_modtap
+//     (generic thumb-hold-tap variants -- htr below covers our one use case)
+//   - mod_tab/mod_tab_chord app switcher, dot_dot, triple_backtick (small,
+//     optional utility macros -- add later if wanted)
 //
 //////////////////////////////////////////////////////////////////////////////
 
@@ -71,6 +87,14 @@
 #define _BACKWARD  _C(LBKT)
 
 behaviors {
+  //////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////
+  ////                                                                   ////
+  ////   UPSTREAM (sunaku v52) -- keep in sync with his repo             ////
+  ////                                                                   ////
+  //////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////
+
   //////////////////////////////////////////////////////////////////////////
   //
   // Miryoku layers and home row mods (ported from my QMK endgame)
@@ -153,6 +177,11 @@ behaviors {
 
   // SPACE_HOLDING_TIME defines how long you need to hold (milliseconds)
   // the space thumb key to activate.  Shorter holds are treated as taps.
+  //
+  // LOCAL OVERRIDE: sunaku's v52 default dropped the "+20" and now just
+  // reuses THUMB_HOLDING_TIME (200ms), making space match every other
+  // thumb key. Kept the faster +20 offset here on purpose -- a snappier
+  // spacebar was a deliberate choice, not an oversight.
   //
   #ifndef SPACE_HOLDING_TIME
   #define SPACE_HOLDING_TIME (TAPPING_RESOLUTION + 20)
@@ -270,6 +299,11 @@ behaviors {
     bindings = <&kp LS(UP) &kp LS(_HOME)>;
   )
 
+  // NOTE: sunaku renamed this behavior from `htr` to `space` in v52 (body
+  // is byte-for-byte identical, purely a label change). Kept as `htr` here
+  // since every key in the live keymap already references `&htr` -- renaming
+  // would require updating those bindings in the Layout Editor UI for zero
+  // functional gain.
   htr: hold_tap_repeat {
     compatible = "zmk,behavior-hold-tap";
     flavor = SPACE_HOLDING_TYPE;
@@ -282,7 +316,92 @@ behaviors {
     #endif
   };
 
-  // My own behaviors
+  //
+  // The *_FINGER_MOD specify which modifiers are used by home row mod keys.
+  // Here, we use Miryoku's "GACS" (Win, Alt, Ctrl, Shift) order by default,
+  // unless OPERATING_SYSTEM is macOS, in which case Win & Ctrl are swapped,
+  // unless MACOS_USE_GACS is also defined to suppress that Win & Ctrl swap.
+  //
+  // NEW in v52, added just for the Cursor layer's `&kp LEFT_PINKY_MOD` style
+  // keys (plain taps that show/send the finger's assigned modifier -- NOT
+  // home-row-mod hold-taps, we don't have those yet). This is a small,
+  // self-contained #define block, deliberately pulled in separately from
+  // the much larger home-row-mods hold-tap system (homey_* etc, still
+  // deferred -- see the top of this file).
+  //
+  #ifndef PINKY_FINGER_MOD
+    #if OPERATING_SYSTEM == 'M' && !defined(MACOS_USE_GACS)
+      #define PINKY_FINGER_MOD LCTL
+    #else
+      #define PINKY_FINGER_MOD LGUI
+    #endif
+  #endif
+  #ifndef RINGY_FINGER_MOD
+  #define RINGY_FINGER_MOD LALT
+  #endif
+  #ifndef MIDDY_FINGER_MOD
+    #if OPERATING_SYSTEM == 'M' && !defined(MACOS_USE_GACS)
+      #define MIDDY_FINGER_MOD LGUI
+    #else
+      #define MIDDY_FINGER_MOD LCTL
+    #endif
+  #endif
+  #ifndef INDEX_FINGER_MOD
+  #define INDEX_FINGER_MOD LSFT
+  #endif
+  //
+  // The following settings let you configure mods individually, per finger:
+  //
+  #ifndef LEFT_PINKY_MOD
+  #define LEFT_PINKY_MOD PINKY_FINGER_MOD
+  #endif
+  #ifndef RIGHT_PINKY_MOD
+  #define RIGHT_PINKY_MOD PINKY_FINGER_MOD
+  #endif
+  #ifndef LEFT_RINGY_MOD
+  #define LEFT_RINGY_MOD RINGY_FINGER_MOD
+  #endif
+  #ifndef RIGHT_RINGY_MOD
+  #define RIGHT_RINGY_MOD RINGY_FINGER_MOD
+  #endif
+  #ifndef LEFT_MIDDY_MOD
+  #define LEFT_MIDDY_MOD MIDDY_FINGER_MOD
+  #endif
+  #ifndef RIGHT_MIDDY_MOD
+  #define RIGHT_MIDDY_MOD MIDDY_FINGER_MOD
+  #endif
+  #ifndef LEFT_INDEX_MOD
+  #define LEFT_INDEX_MOD INDEX_FINGER_MOD
+  #endif
+  #ifndef RIGHT_INDEX_MOD
+  #define RIGHT_INDEX_MOD INDEX_FINGER_MOD
+  #endif
+
+  //
+  // CapsWord - ported from Pascal Getreuer's extension for QMK
+  // - https://zmk.dev/docs/behaviors/caps-word
+  // - https://getreuer.info/posts/keyboards/caps-word/index.html
+  //
+  // NEW in v52 (we had no caps_word override before). This extends the
+  // built-in caps_word behavior to keep going through underscore/minus,
+  // backspace/delete, and digits -- e.g. typing SOME_CONSTANT_1 or
+  // backspacing a typo no longer drops out of Caps Word.
+  //
+  caps_word {
+    continue-list = <
+      UNDERSCORE MINUS
+      BACKSPACE DELETE
+      N1 N2 N3 N4 N5 N6 N7 N8 N9 N0
+    >;
+  };
+
+  //////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////
+  ////                                                                   ////
+  ////   CUSTOM -- Igor's own behaviors, not from sunaku                 ////
+  ////                                                                   ////
+  //////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////
 
   ZMK_MACRO(switch_lang,
     wait-ms = <0>;
@@ -319,9 +438,51 @@ behaviors {
       &kp LSHIFT
     >;
   };
+  // shift_flexible is shared by two physical keys: the pinky Shift
+  // (LH_C5R6, bound directly) and the thumb Shift/Cursor key (LH_T4, via
+  // shift_flexible_cursor_gui below). &skq LSHIFT (sticky, quick-release) on
+  // the single tap is important -- tap-and-release-before-typing still
+  // shifts the next key, no need to physically hold through the letter.
+  // Do NOT swap this for plain &kp LSHIFT -- that was tried and broke sticky
+  // behavior on BOTH keys at once (they share this one behavior).
   shift_flexible: shift_flexible {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
     bindings = <&skq LSHIFT>, <&shift_double>;
+  };
+  // Hold = momentary Cursor layer access (same &mo pattern as `htr` above,
+  // active only while held, not a persistent toggle). Call site needs the
+  // real layer as the first arg: `&shift_flexible_cursor LAYER_Cursor 0`
+  // (second arg is unused padding -- shift_flexible takes no args -- same
+  // pattern already used by `magic` and `lang_emoji_spotlight` above).
+  //
+  // hold-trigger-key-positions = <> (empty): pressing ANY other key while
+  // this one is still held -- before tapping-term-ms elapses -- forces tap
+  // (Shift) immediately, regardless of whether that other key is released
+  // or stays held. This covers the "Shift pressed first, then Cmd" order.
+  // It does NOT cover "Cmd already held, then Shift pressed" -- Cmd isn't an
+  // interrupting key from this key's perspective if it was already down
+  // before this key started. See shift_flexible_cursor_gui below for that
+  // case. See https://zmk.dev/docs/keymaps/behaviors/hold-tap
+  shift_flexible_cursor: shift_flexible_cursor {
+    compatible = "zmk,behavior-hold-tap";
+    #binding-cells = <2>;
+    flavor = "balanced";
+    tapping-term-ms = <200>;
+    hold-trigger-key-positions = <>;
+    bindings = <&mo>, <&shift_flexible>;
+  };
+  // Covers the "Cmd already held, then Shift pressed" order that
+  // hold-trigger-key-positions above can't: if GUI (Cmd) is already active
+  // when this key is pressed, skip the hold-tap/Cursor-layer logic entirely
+  // and go straight to shift_flexible (sticky Shift + double-tap), exactly
+  // like the plain pinky Shift key. Only when GUI is NOT held does it go
+  // through shift_flexible_cursor (tap=Shift, hold=Cursor layer). Bind this
+  // at the call site instead of shift_flexible_cursor directly.
+  shift_flexible_cursor_gui: shift_flexible_cursor_gui {
+    compatible = "zmk,behavior-mod-morph";
+    #binding-cells = <0>;
+    bindings = <&shift_flexible_cursor LAYER_Cursor 0>, <&shift_flexible>;
+    mods = <(MOD_LGUI|MOD_RGUI)>;
   };
 };

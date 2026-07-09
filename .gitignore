@@ -7,3 +7,13 @@
 # Временные файлы редакторов
 *~
 .*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Полные экспорты keymap/layout из Layout Editor (справочные, не source of truth)
+*.keymap
+*.json
+# ...кроме канонического трекаемого снэпшота раскладки
+!layout.json
