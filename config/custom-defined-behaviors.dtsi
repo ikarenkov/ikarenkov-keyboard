@@ -405,7 +405,15 @@ behaviors {
 
   ZMK_MACRO(switch_lang,
     wait-ms = <0>;
-    bindings = <&kp LG(SPACE)>;
+    // macOS processes the input-source switch asynchronously -- it isn't
+    // done the instant it receives the Cmd+Space release. Without a pause
+    // here, the very next physical keystroke gets queued right behind this
+    // macro (ZMK processes macros and regular key events through the same
+    // queue) and can reach the OS before the switch actually lands, so it
+    // types in the OLD layout while later letters use the new one. The
+    // trailing macro_wait_time holds the queue open long enough for the
+    // switch to finish before the next real keypress is processed.
+    bindings = <&kp LG(SPACE)>, <&macro_wait_time 300>;
   )
 
   lang_emoji_switch: lang_emoji_switch {
@@ -430,25 +438,22 @@ behaviors {
       release-after-ms = <1000>;
       quick-release;
   };
-  shift_double: shift_double {
-    compatible = "zmk,behavior-macro";
-    #binding-cells = <0>;
-    bindings = <
-      &kp LSHIFT
-      &kp LSHIFT
-    >;
-  };
   // shift_flexible is shared by two physical keys: the pinky Shift
   // (LH_C5R6, bound directly) and the thumb Shift/Cursor key (LH_T4, via
-  // shift_flexible_cursor_gui below). &skq LSHIFT (sticky, quick-release) on
-  // the single tap is important -- tap-and-release-before-typing still
-  // shifts the next key, no need to physically hold through the letter.
-  // Do NOT swap this for plain &kp LSHIFT -- that was tried and broke sticky
-  // behavior on BOTH keys at once (they share this one behavior).
+  // shift_flexible_cursor below). &skq LSHIFT (sticky, quick-release) on the
+  // single tap is important -- tap-and-release-before-typing still shifts
+  // the next key, no need to physically hold through the letter. Note this
+  // does mean a fast Cmd+Shift+<key> combo can occasionally race (the
+  // tap-dance itself always waits out its own tapping-term before deciding
+  // "just one tap" and firing the sticky Shift, regardless of how it was
+  // reached) -- accepted tradeoff, sticky-tap took priority over combo speed.
+  // Double tap -- real Caps Lock toggle (&kp CAPS), not a "press Shift twice
+  // fast" trick (that relied on some OS/app interpreting the double-tap,
+  // unreliable; a real toggle is unambiguous).
   shift_flexible: shift_flexible {
     compatible = "zmk,behavior-tap-dance";
     #binding-cells = <0>;
-    bindings = <&skq LSHIFT>, <&shift_double>;
+    bindings = <&skq LSHIFT>, <&kp CAPS>;
   };
   // Hold = momentary Cursor layer access (same &mo pattern as `htr` above,
   // active only while held, not a persistent toggle). Call site needs the
@@ -459,30 +464,35 @@ behaviors {
   // hold-trigger-key-positions = <> (empty): pressing ANY other key while
   // this one is still held -- before tapping-term-ms elapses -- forces tap
   // (Shift) immediately, regardless of whether that other key is released
-  // or stays held. This covers the "Shift pressed first, then Cmd" order.
-  // It does NOT cover "Cmd already held, then Shift pressed" -- Cmd isn't an
-  // interrupting key from this key's perspective if it was already down
-  // before this key started. See shift_flexible_cursor_gui below for that
-  // case. See https://zmk.dev/docs/keymaps/behaviors/hold-tap
+  // or stays held. Covers both "Shift pressed first, then Cmd" AND "Cmd
+  // already held, then Shift pressed" -- Z (or whatever completes the combo)
+  // is the interrupting key in both cases and forces an immediate tap
+  // resolution.
+  //
+  // Tap binding is &skq LSHIFT directly -- NOT shift_flexible (the
+  // tap-dance). Nesting sticky-key three levels deep (hold-tap -> tap-dance
+  // -> sticky-key) hit real ZMK bugs/quirks around sticky-key nested under
+  // hold-tap chains (see e.g. zmkfirmware/zmk#3100) and, independently,
+  // meant the tap-dance's own decision window only even started AFTER this
+  // hold-tap resolved, stacking two decision delays back to back -- by the
+  // time sticky Shift actually reached the host, a fast Cmd+Shift+<key>
+  // combo had often already fired without it. Going hold-tap -> sticky-key
+  // directly (2 levels) fixes both: sticky-key activates immediately once
+  // the hold-tap resolves tap, no second wait. Trade-off: this key alone no
+  // longer double-taps to Caps Lock -- the plain pinky Shift key
+  // (LH_C5R6, bound to shift_flexible directly, no hold-tap involved) still
+  // has full tap-dance + double-tap-to-Caps, unaffected by any of this.
   shift_flexible_cursor: shift_flexible_cursor {
     compatible = "zmk,behavior-hold-tap";
     #binding-cells = <2>;
     flavor = "balanced";
     tapping-term-ms = <200>;
     hold-trigger-key-positions = <>;
-    bindings = <&mo>, <&shift_flexible>;
-  };
-  // Covers the "Cmd already held, then Shift pressed" order that
-  // hold-trigger-key-positions above can't: if GUI (Cmd) is already active
-  // when this key is pressed, skip the hold-tap/Cursor-layer logic entirely
-  // and go straight to shift_flexible (sticky Shift + double-tap), exactly
-  // like the plain pinky Shift key. Only when GUI is NOT held does it go
-  // through shift_flexible_cursor (tap=Shift, hold=Cursor layer). Bind this
-  // at the call site instead of shift_flexible_cursor directly.
-  shift_flexible_cursor_gui: shift_flexible_cursor_gui {
-    compatible = "zmk,behavior-mod-morph";
-    #binding-cells = <0>;
-    bindings = <&shift_flexible_cursor LAYER_Cursor 0>, <&shift_flexible>;
-    mods = <(MOD_LGUI|MOD_RGUI)>;
+    // Bare references, no baked-in args: args come from the call site
+    // (`&shift_flexible_cursor LAYER_Cursor LSHIFT`), forwarded through to
+    // &mo and &skq respectively. Embedding LSHIFT directly here
+    // (`<&skq LSHIFT>`) is invalid devicetree for a hold-tap's bindings list
+    // and fails to compile.
+    bindings = <&mo>, <&skq>;
   };
 };
