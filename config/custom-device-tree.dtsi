@@ -161,12 +161,36 @@
                UG_F     UG_F     UG_F     UG_F     UG_F                                                                             UG_F     UG_F     UG_F     UG_F     UG_F
              UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                         UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM
              UG_TAB   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
-                RED   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
+                RED  UG_CTRL   UG_ALT   UG_GUI UG_SHIFT   LETTER                                                         LETTER UG_SHIFT   UG_GUI   UG_ALT  UG_CTRL   LETTER
              LETTER   LETTER   LETTER   LETTER   LETTER   LETTER   UG_GUI   UG_ALT  UG_CTRL   MAGENTA    LILAC    GREEN   LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
           ________  UG_SHIFT   UG_TAB   UG_NAV   UG_NAV         UGSL_BAS UG_SPACE  UGCL_BAS   UG_DEL   UG_DEL UG_SPACE            UG_NAV   UG_NAV   LETTER   UG_NAV   UG_NAV
         >;
         layer-id = <0>;
       };
+
+      // PlainHomeRow is the home-row-mods kill switch (toggled from Magic).
+      // It is a copy of BaseLayer with the home row left in plain LETTER
+      // colour instead of the per-finger modifier colours -- so flipping the
+      // switch visibly returns the home row to "just letters", and nothing
+      // else on the board changes.
+      //
+      // It has to repeat the whole grid rather than only the eight keys:
+      // ________ in these blocks is an explicit black (&ug RGB_BLACK), not a
+      // pass-through, so a mostly-________ block would black out the board
+      // whenever the switch is on.
+      #ifdef LAYER_PlainHomeRow
+      PlainHomeRow {
+        bindings = <
+               UG_F     UG_F     UG_F     UG_F     UG_F                                                                             UG_F     UG_F     UG_F     UG_F     UG_F
+             UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                         UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM
+             UG_TAB   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
+                RED   LETTER   LETTER   LETTER   LETTER   LETTER                                                         LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
+             LETTER   LETTER   LETTER   LETTER   LETTER   LETTER   UG_GUI   UG_ALT  UG_CTRL   MAGENTA    LILAC    GREEN   LETTER   LETTER   LETTER   LETTER   LETTER   LETTER
+          ________  UG_SHIFT   UG_TAB   UG_NAV   UG_NAV         UGSL_BAS UG_SPACE  UGCL_BAS   UG_DEL   UG_DEL UG_SPACE            UG_NAV   UG_NAV   LETTER   UG_NAV   UG_NAV
+        >;
+        layer-id = <LAYER_PlainHomeRow>;
+      };
+      #endif
 
       #ifdef LAYER_Lower
       Lower {
@@ -190,7 +214,7 @@
             UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                            PINK   UG_NAV   UG_NAV   UG_NAV   UG_NAV     TEAL
             UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM                                                            PINK   UG_DEL   UG_TAB UG_SPACE UG_ENTER     TEAL
             UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM   UG_SYM       RED ________ ________     PINK   UG_DEL   UG_TAB     BLUE     BLUE     BLUE
-          ________   UG_SYM   UG_SYM   UG_SYM   UG_SYM            UG_SYM   UG_SYM   UG_SYM  ________ ________ DULL_GRN            PURPLE   PURPLE     BLUE     BLUE ________
+          ________   UG_SYM   UG_SYM   UG_SYM   UG_SYM            UG_SYM   UG_SYM   UG_SYM  ________ ________ DULL_GRN          UG_SHIFT   UG_GUI   UG_ALT  UG_CTRL ________
         >;
         layer-id = <LAYER_Symbol>;
       };
@@ -311,12 +335,12 @@
       #ifdef LAYER_Cursor
       Cursor {
         bindings = <
-          ________ ________ ________ ________ ________                                                                          ________ ________ ________ ________ ________
-          ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
-          ________ YELLOW   ________ ________ ________ ________                                                        ________ ________ ________ ________   YELLOW ________
-          ________ UG_CTRL  UG_ALT   UG_GUI   UG_SHIFT ________                                                        ________    AZURE    AZURE    AZURE    AZURE ________
-          ________ ________ ________ ________ ________ ________ ________ ________ RED       ________ ________ ________ ________     TEAL     TEAL     TEAL     TEAL ________
-          ________ ________ ________ ________ ________          DULL_GRN ________ ________  ________ ________ ________          ________ ________ ________ ________ ________
+          ________ ________ ________ ________ ________   ________ ________ ________ ________ ________
+          ________ ________    WHITE UG_SHIFT ________ ________   ________ ________ ________ ________ ________ ________
+          ________   YELLOW ________ ________ UG_SHIFT     GOLD       GOLD UG_SHIFT   ORANGE   ORANGE   UG_TAB ________
+               RED  UG_CTRL   UG_ALT   UG_GUI UG_SHIFT     GOLD       GOLD UG_ARROWS UG_ARROWS UG_ARROWS UG_ARROWS UG_SHIFT
+          TURQUOIS   PURPLE   PURPLE   PURPLE ________     GOLD   ________ ________      RED     &trans   &trans   &trans       GOLD   UG_NAV   UG_NAV   UG_NAV   UG_NAV TURQUOIS
+          TURQUOIS   PURPLE    LILAC    LILAC ________   DULL_GRN DULL_GRN ________     &trans   &trans   &trans   CHARTRSE CHARTRSE CHARTRSE TURQUOIS TURQUOIS
         >;
         layer-id = <LAYER_Cursor>;
       };
@@ -465,11 +489,11 @@
       #ifdef LAYER_Gaming
       Gaming {
         bindings = <
-               RED      DIM      DIM      DIM ________                                                                             PINK     PINK     PINK     PINK     PINK
+            ORANGE      DIM      DIM      DIM ________                                                                             PINK     PINK     PINK     PINK     PINK
                DIM     PINK     PINK     PINK     PINK     PINK                                                            PINK     PINK     PINK     PINK     PINK     PINK
                DIM     PINK     PINK     PINK     PINK     PINK                                                            DIM      DIM      DIM      DIM      DIM     PINK
                RED   UG_TAB      DIM UG_MOVEMENT     DIM      DIM                                                            DIM      DIM      DIM      DIM ________ ________
-           UG_GUI UG_SHIFT UG_MOVEMENT UG_MOVEMENT UG_MOVEMENT     DIM      DIM      DIM      DIM   ORANGE UG_MOVEMENT ________      DIM      DIM ________ ________ ________ ________
+           UG_GUI UG_SHIFT UG_MOVEMENT UG_MOVEMENT UG_MOVEMENT     DIM      DIM      DIM      DIM      RED UG_MOVEMENT ________      DIM      DIM ________ ________ ________ ________
           ________ UG_CTRL      DIM      DIM      DIM               DIM UG_MOVEMENT   UG_ALT UG_MOVEMENT UG_MOVEMENT UG_MOVEMENT          ________ ________ ________ ________ ________
         >;
         layer-id = <LAYER_Gaming>;
@@ -482,7 +506,7 @@
           ORANGE   ________ ________ ________ ________                                                                          ________ ________ ________ ________   ORANGE
           ________ ________ ________ ________ ________ ________                                                        ________ ________ ________ ________ ________ ________
           ________     GOLD     GOLD     GOLD     GOLD     GOLD                                                        ________ ________ ________ ________ ________ ________
-               RED     GOLD     GOLD     GOLD     GOLD     GOLD                                                        ________ ________ ________ ________ ________        RED
+               RED     GOLD     GOLD     GOLD     GOLD     GOLD                                                        ________ ________   PURPLE ________ ________        RED
                RED ________ ________ ________ ________ ________     BLUE     BLUE ________ ________ ________ ________ ________ ________ ________ ________ ________        RED
           ________ ________ ________ ________ ________              BLUE     BLUE     CYAN ________ ________ ________          ________ ________ ________ ________ ________
         >;

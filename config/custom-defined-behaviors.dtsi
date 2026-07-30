@@ -244,22 +244,27 @@ behaviors {
   //
   // extend current selection by one word
   //
+  // LOCAL OVERRIDE: upstream routes each direction through a ZMK_MACRO
+  // (extend_word_right / extend_word_left), each wrapping a single &kp. We
+  // bind that &kp directly instead, because a macro fires once per keypress
+  // and has no idea the key is still held -- so holding the key extended the
+  // selection by exactly one word and then stopped.
+  //
+  // A bare &kp is pressed and released in step with the physical key, so the
+  // modifier+arrow stay down and the OS auto-repeats them, which is exactly
+  // what happens when you hold Opt+Shift+Arrow by hand. Since the macros
+  // added nothing but that bug, they are gone rather than left dead.
+  //
+  // Note this trick only works where the macro body is ONE keypress. The
+  // select_* macros below are genuine multi-step sequences and cannot be
+  // flattened this way.
+  //
   extend_word: extend_word {
     compatible = "zmk,behavior-mod-morph";
     #binding-cells = <0>;
-    bindings = <&extend_word_right>, <&extend_word_left>;
+    bindings = <&kp _W(LS(RIGHT))>, <&kp _W(LS(LEFT))>;
     mods = <(MOD_LSFT|MOD_RSFT)>;
   };
-  ZMK_MACRO(extend_word_right,
-    wait-ms = <SELECT_WORD_DELAY>;
-    tap-ms = <SELECT_WORD_DELAY>;
-    bindings = <&kp _W(LS(RIGHT))>;
-  )
-  ZMK_MACRO(extend_word_left,
-    wait-ms = <SELECT_WORD_DELAY>;
-    tap-ms = <SELECT_WORD_DELAY>;
-    bindings = <&kp _W(LS(LEFT))>;
-  )
 
   //
   // select current line
@@ -616,33 +621,32 @@ behaviors {
   //////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////
 
+  // macOS applies the input-source switch asynchronously: it is not done the
+  // instant it receives Cmd+Space. If the next keystroke reaches the host
+  // inside that window it is typed in the OLD layout while everything after
+  // it uses the new one -- the "first letter is wrong" bug.
+  //
+  // Two things were making that window far wider than it had to be:
+  //
+  //   1. This macro used to end with <&macro_wait_time 300>. That control
+  //      binding sets the delay applied BETWEEN SUBSEQUENT bindings, so as
+  //      the last entry, with nothing after it, it inserted no delay at all.
+  //      It read like a 300ms guard and did nothing. The trailing &none below
+  //      is what gives wait-ms something to sit in front of.
+  //
+  //   2. Far more importantly, every key bound to this macro went through a
+  //      tap-dance or a hold-tap first. Both have to wait out a decision
+  //      before firing their tap branch, so Cmd+Space left the keyboard late
+  //      and the next keystroke was already right behind it. The language
+  //      keys are now single-purpose bindings -- Cmd+Space goes out on the
+  //      keypress itself. That is the bulk of the fix; this delay is only
+  //      the backstop for the OS-side part.
+  //
   ZMK_MACRO(switch_lang,
-    wait-ms = <0>;
-    // macOS processes the input-source switch asynchronously -- it isn't
-    // done the instant it receives the Cmd+Space release. Without a pause
-    // here, the very next physical keystroke gets queued right behind this
-    // macro (ZMK processes macros and regular key events through the same
-    // queue) and can reach the OS before the switch actually lands, so it
-    // types in the OLD layout while later letters use the new one. The
-    // trailing macro_wait_time holds the queue open long enough for the
-    // switch to finish before the next real keypress is processed.
-    bindings = <&kp LG(SPACE)>, <&macro_wait_time 300>;
+    wait-ms = <300>;
+    tap-ms = <0>;
+    bindings = <&kp LG(SPACE)>, <&none>;
   )
-
-  lang_emoji_switch: lang_emoji_switch {
-    compatible = "zmk,behavior-tap-dance";
-      #binding-cells = <0>;
-      bindings = <&switch_lang>, <&emoji>;
-  };
-  lang_emoji_spotlight: behavior_hold_tap {
-      compatible = "zmk,behavior-hold-tap";
-      #binding-cells = <2>;
-      flavor = "tap-preferred";
-      tapping-term-ms = <500>;
-      quick-tap-ms = <200>;
-      require-prior-idle-ms = <200>;
-      bindings = <&spotlight>, <&switch_lang>;
-  };
   skq: sticky_key_quick_release {
     compatible = "zmk,behavior-sticky-key";
     label = "STICKY_KEY_QUICK_RELEASE";
