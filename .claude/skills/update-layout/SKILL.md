@@ -1,91 +1,121 @@
 ---
 name: update-layout
-description: Update the Glove80 keyboard layout (layer bindings, RGB, custom behaviors/device-tree) via the JSON workflow, verify in the browser, and keep the tracked layout.json snapshot in sync. Use when the user asks to change/add a key binding, update the layout, or sync the layout after edits to config/*.dtsi.
+description: Update the Glove80 keyboard layout (layer bindings, RGB, custom behaviors/device-tree) via the JSON workflow, verify in the browser, and commit the result. Use when the user asks to change/add a key binding, update the layout, or sync the layout after edits to config/*.dtsi.
 ---
 
 # Update Glove80 layout
 
 Full procedure for changing the Glove80 layout (this repo) safely, using the JSON
 round-trip tooling in `scripts/`. Read `CLAUDE.md` first for the underlying rules
-(file-naming hygiene, `Custom` binding format, browser-verification quirks) — this
-skill is the step-by-step application of those rules.
+(`Custom` binding format, browser-verification quirks) — this skill is the
+step-by-step application of those rules.
 
-## 0. `layout.json` is the last *confirmed* state — `updated.json` is the working copy
+## 0. One layout file, and git is the safety net
 
-`layout.json` (repo root, tracked in git) is the last known-good, browser-confirmed
-layout. `updated.json` (gitignored) is the **working copy for the current editing
-session** — an unconfirmed draft the user hasn't dragged into the UI and approved yet.
+`layout.json` (repo root, tracked) is the **only** layout file. There is no separate
+working copy: edits land in `layout.json` directly, and git supplies every
+distinction the old two-file scheme tried to encode by hand.
 
-- If `updated.json` doesn't exist yet (fresh session / just absorbed into `layout.json`
-  in step 6): base the first edit of the session on `layout.json`.
-- If `updated.json` already exists (mid-session, e.g. the user asked for another tweak
-  before confirming the previous one): base the next edit on `updated.json` directly,
-  chaining onto it. **Do not restart from `layout.json`** — that silently discards
-  whatever's already in `updated.json` and hasn't been absorbed yet (this happened once:
-  arrow-color edits based on `layout.json` wiped out a not-yet-confirmed number-color
-  edit that only existed in `updated.json`).
-- Never ask the user for a "fresh export just in case" — read/edit these files directly.
-  The UI is only where we send `updated.json` to import and visually verify, not a
+| Question | Answer |
+|---|---|
+| Last confirmed state? | `HEAD:layout.json` |
+| Current unconfirmed draft? | the working tree — i.e. uncommitted changes |
+| What is about to be imported? | `python3 scripts/diff_layout.py` |
+| Throw the draft away? | `git checkout layout.json` |
+
+Consequences worth internalising:
+
+- **Several edits in a row just chain.** Each reads the file the previous one wrote.
+  The old trap — "base the next edit on `updated.json`, not `layout.json`", which
+  once silently wiped an unconfirmed change — is gone by construction.
+- **Never write intermediate `*.json` into the repo root.** Route them through the
+  session scratchpad and land only the final result on `layout.json`. `.gitignore`
+  ignores `*.json` except `layout.json`, so a stray intermediate is invisible to git
+  and easy to hand the user by mistake — which is exactly how the old confusion
+  started.
+- **Never ask the user for a "fresh export just in case."** Read and write
+  `layout.json` directly. The UI is where we send it to import and verify, not a
   competing source of truth to reconcile against.
 
-(Exception: if the user explicitly says they changed something directly in the UI
-outside this workflow and wants it picked up, that's a distinct, explicitly-requested
-sync — they give you a fresh export and it replaces `layout.json` wholesale. Don't
-default to assuming this is needed.)
+(Exception: if the user says they changed something in the UI *outside* this
+workflow and wants it picked up, that is an explicit sync — they supply a fresh
+export, it replaces `layout.json` wholesale, and it gets committed as its own step
+before any new edits are layered on top.)
 
 ## 1. Make the edit
 
-Pick the base file per step 0 (`layout.json` or, if mid-session, `updated.json`) — call
-it `<base>` below.
+`$SCRATCH` below is the session scratchpad directory, never a path inside the repo.
 
-- Key binding change: `python3 scripts/edit_layer_binding.py <base> "<Layer>" "<POSITION>" '<binding-json>'`
-  (writes `<base> - edited.json` or similar). Remember the two binding formats from
-  `CLAUDE.md` — anything referencing our aliases/custom behaviors needs the `Custom`
-  wrapper. For several edits in one go, chain them: each call's output becomes the next
-  call's input (see `edit_layer_binding.py`'s own output path, or pass an explicit output
-  path) — don't round-trip through `build_import_json.py` between every single position.
-- `.dtsi`-only change (RGB colors, behavior definitions, timing): no separate step,
-  just edit `config/*.dtsi` directly first, then use `<base>` itself (unedited)
-  as input to step 2 — it just needs the custom-code fields resynced.
+- **Key binding change** — `edit_layer_binding.py` takes an optional output path.
+  Point it at a scratch file, and chain calls for several positions:
 
-## 2. Sync custom code + produce the import file
+  ```sh
+  python3 scripts/edit_layer_binding.py layout.json "<Layer>" "<POSITION>" '<binding-json>' "$SCRATCH/step1.json"
+  python3 scripts/edit_layer_binding.py "$SCRATCH/step1.json" "<Layer>" "<POSITION>" '<binding-json>' "$SCRATCH/step2.json"
+  ```
+
+  Remember the two binding formats from `CLAUDE.md` — anything referencing our
+  aliases or custom behaviors needs the `Custom` wrapper.
+
+- **`.dtsi`-only change** (RGB colors, behavior definitions, timings) — edit
+  `config/*.dtsi` directly. There is no step 1 output; go straight to step 2 with
+  `layout.json` itself as the input.
+
+- **Structural change** (inserting or reordering a layer, bulk rebinding) — the
+  per-position scripts don't cover it. Write a one-off script in `$SCRATCH`, not in
+  `scripts/`; `scripts/` holds the reusable tools only. Inserting a layer shifts
+  every higher index, so check for numeric layer references (`&tog 2`, `&mo 3`) in
+  bindings and convert them to the editor's auto-generated `LAYER_<Name>` symbols.
+
+## 2. Sync the custom code back into layout.json
+
+`build_import_json.py` reads its input fully before opening the output, so writing
+straight onto `layout.json` is safe:
 
 ```sh
-python3 scripts/build_import_json.py <base>                    # .dtsi-only change
-# or
-python3 scripts/build_import_json.py "<base> - edited.json"    # after key binding edit(s)
+python3 scripts/build_import_json.py "$SCRATCH/step2.json" layout.json   # after binding edits
+python3 scripts/build_import_json.py layout.json layout.json             # .dtsi-only change
 ```
 
-`build_import_json.py` prints the exact output filename it wrote. Then **immediately**,
-per `CLAUDE.md`'s file-hygiene rule:
-
-```sh
-cp "<printed output filename>" updated.json
-rm -f "<base> - edited.json" "<printed output filename>"   # intermediates only, never layout.json/updated.json themselves
-```
-
-Only `updated.json` should exist as the current import candidate.
+This step is **not** optional even when only bindings changed — it is what copies
+the two `.dtsi` files into the JSON's `custom_devicetree` /
+`custom_defined_behaviors` fields.
 
 ## 3. Show the diff before asking to import
 
 ```sh
-python3 scripts/diff_layout.py layout.json updated.json
+python3 scripts/diff_layout.py
 ```
 
-Summarize the result for the user in plain language (which layer/position changed,
-and/or that custom_devicetree/custom_defined_behaviors were resynced) — don't just
-dump the raw output.
+With no arguments it compares `HEAD:layout.json` against the working file — the
+pending change, which is exactly what is about to be imported. It also accepts
+explicit files or revisions (`diff_layout.py HEAD~3 layout.json`).
+
+Summarize it in plain language (which layer and position changed, and/or that the
+custom code was resynced) — don't dump the raw output at the user.
 
 ## 4. Ask the user to import
 
-Tell them to drag `updated.json` into `https://my.moergo.com/glove80/#/workspace`
-("Drag and drop JSON backup"). You cannot upload the file yourself (sandboxed —
-`file_upload` only works on files explicitly shared with the session).
+Tell them to drag `layout.json` into `https://my.moergo.com/glove80/#/workspace`
+("Drag and drop JSON backup"). You cannot upload it yourself — the sandbox blocks
+`file_upload` for paths outside explicitly shared folders.
+
+**Routine step, easy to forget: after importing, set Settings → Advanced Settings →
+Firmware Version to the custom build from
+[moergo-sc/zmk#36](https://github.com/moergo-sc/zmk/pull/36) (per-key RGB).** The
+firmware choice is not stored in the backup JSON, so an import cannot carry it.
+Forgetting it fails the build with `undefined symbol EXPERIMENTAL_RGB_LAYER` — fix
+the firmware selection, don't delete the parameter.
+
+Reading a compile log: a devicetree problem in our `.dtsi` fails *before*
+`Generated zephyr.dts`. Anything after that line is Kconfig or C, not our keymap.
+Note that unknown devicetree properties are silently ignored rather than erroring,
+so a clean DTS stage does not prove a property is supported.
 
 ## 5. Verify via browser (Chrome MCP)
 
-Once they confirm: use `mcp__claude-in-chrome__*` tools to check the imported
-state directly rather than taking their word for it if the change is non-trivial:
+Once they confirm, check the imported state directly rather than taking their word
+for it, if the change is non-trivial:
 
 1. `list_connected_browsers` (should already show a connected, logged-in Chrome).
 2. Navigate to `https://my.moergo.com/glove80/#/workspace`.
@@ -94,20 +124,24 @@ state directly rather than taking their word for it if the change is non-trivial
    to confirm you clicked the right one).
 4. Read the right-side panel's **BEHAVIOR** field, compare against what was intended.
 
-Remember: reloading the page does NOT reset the Workspace draft — it persists.
-To see a new import take effect you need an actual new drag & drop, not a reload.
+Remember: reloading the page does NOT reset the Workspace draft — it persists. To
+see a new import take effect you need an actual new drag & drop, not a reload.
 
-## 6. Once confirmed working: update the tracked snapshot
+## 6. Commit — that is what "confirmed" now means
 
 ```sh
-cp updated.json layout.json
+git add layout.json config/*.dtsi
+git commit
 ```
 
-Ask before committing (`git add layout.json config/*.dtsi && git commit ...`) —
-don't commit without being asked, per standing project rules.
+The commit is what promotes a draft to confirmed state, so it is no longer optional
+bookkeeping. Still ask before committing, per standing project rules — but do ask,
+rather than leaving a verified change sitting uncommitted.
 
-## 7. Clean up
+If it did **not** work, revert instead:
 
-Remove `updated.json` once `layout.json` has absorbed it (or leave it — it's
-gitignored either way, just don't let it go stale and get re-imported by mistake
-later, per the file-hygiene rule).
+```sh
+git checkout layout.json config/*.dtsi
+```
+
+and tell the user the tree is back to the last confirmed state.

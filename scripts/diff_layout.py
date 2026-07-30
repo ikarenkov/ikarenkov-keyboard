@@ -6,27 +6,66 @@ layers changed, and on each changed layer, which named positions differ
 changed (size only, not full text diff -- use `git diff` on the .dtsi files
 for that).
 
-Usage:
-    python3 scripts/diff_layout.py <old.json> <new.json>
+Either side may be a file path or a git revision, so the usual "what am I
+about to import?" check needs no temp files:
+
+    python3 scripts/diff_layout.py                       # HEAD vs working layout.json
+    python3 scripts/diff_layout.py <new.json>            # HEAD vs that file
+    python3 scripts/diff_layout.py <old.json> <new.json> # two files
+    python3 scripts/diff_layout.py HEAD~3 layout.json    # any revision
 """
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glove80_positions import POSITION_NAMES, format_binding
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_LAYOUT = "layout.json"
+
+
+def load(spec, default_path):
+    """Load a layout from a file path, or from git if no such file exists.
+
+    A bare revision ("HEAD", "HEAD~3") is completed with default_path -- the
+    other side of the diff -- so `diff_layout.py HEAD` means HEAD's copy of
+    whatever file we are comparing against.
+    """
+    if Path(spec).exists():
+        return json.loads(Path(spec).read_text(encoding="utf-8")), spec
+
+    rev = spec if ":" in spec else f"{spec}:{default_path}"
+    result = subprocess.run(
+        ["git", "show", rev],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        print(f"Neither a file nor a git revision: {spec!r}")
+        print(result.stderr.strip())
+        sys.exit(1)
+    return json.loads(result.stdout), rev
+
 
 def main():
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    if len(args) == 0:
+        old_spec, new_spec = "HEAD", DEFAULT_LAYOUT
+    elif len(args) == 1:
+        old_spec, new_spec = "HEAD", args[0]
+    elif len(args) == 2:
+        old_spec, new_spec = args
+    else:
         print(__doc__)
         sys.exit(1)
 
-    with open(sys.argv[1], encoding="utf-8") as f:
-        old = json.load(f)
-    with open(sys.argv[2], encoding="utf-8") as f:
-        new = json.load(f)
+    new, new_label = load(new_spec, DEFAULT_LAYOUT)
+    old, old_label = load(old_spec, new_spec if Path(new_spec).exists() else DEFAULT_LAYOUT)
+    print(f"--- {old_label}\n+++ {new_label}\n")
 
     for field in ("custom_devicetree", "custom_defined_behaviors"):
         if old.get(field) != new.get(field):
