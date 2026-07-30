@@ -81,11 +81,27 @@ This step is **not** optional even when only bindings changed — it is what cop
 the two `.dtsi` files into the JSON's `custom_devicetree` /
 `custom_defined_behaviors` fields.
 
-## 3. Show the diff before asking to import
+## 3. Check references, then show the diff
 
 ```sh
+python3 scripts/check_references.py
 python3 scripts/diff_layout.py
 ```
+
+`check_references.py` verifies that every `&behavior` a binding refers to still
+exists. **Run it whenever a behavior was deleted or renamed** — the Layout Editor
+happily keeps a binding pointing at a behavior that no longer exists, and the
+failure only surfaces much later as
+
+```
+devicetree error: /keymap/layer_Lower: undefined node label 'extend_word_left'
+```
+
+Grepping the raw `layout.json` is not a substitute: the file embeds the whole
+`.dtsi` text in `custom_defined_behaviors`, so a name always appears to be
+"present" even when nothing but a stale comment mentions it. This exact
+mis-check has already shipped one broken build. Check the *bindings*, which is
+what the script does.
 
 With no arguments it compares `HEAD:layout.json` against the working file — the
 pending change, which is exactly what is about to be imported. It also accepts
