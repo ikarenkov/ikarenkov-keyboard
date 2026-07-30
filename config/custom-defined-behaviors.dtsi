@@ -14,7 +14,9 @@
 //
 // Deliberately NOT pulled in from v52 yet (gradual migration, one step at
 // a time -- next up is the Cursor layer, then more):
-//   - the full home-row-mods subsystem (homey_*, PINKY_FINGER_MOD etc.)
+//   - the chorded half of home row mods: the 24 *_pinky/_ringy/_middy/_index
+//     chord behaviors and the 8 per-finger layers they sit on. The 8 base
+//     home row mods themselves ARE in, see the homey_* block below.
 //   - World/Emoji Unicode macro generator (world_*, emoji_*)
 //   - thumb/stumb/crumb/space/parang_left/parang_right/sticky_key_modtap
 //     (generic thumb-hold-tap variants -- htr below covers our one use case)
@@ -322,12 +324,17 @@ behaviors {
   // unless OPERATING_SYSTEM is macOS, in which case Win & Ctrl are swapped,
   // unless MACOS_USE_GACS is also defined to suppress that Win & Ctrl swap.
   //
-  // NEW in v52, added just for the Cursor layer's `&kp LEFT_PINKY_MOD` style
-  // keys (plain taps that show/send the finger's assigned modifier -- NOT
-  // home-row-mod hold-taps, we don't have those yet). This is a small,
-  // self-contained #define block, deliberately pulled in separately from
-  // the much larger home-row-mods hold-tap system (homey_* etc, still
-  // deferred -- see the top of this file).
+  // Two consumers read these, so the two can never drift apart:
+  //   1. The Cursor/Lower layers' `&kp LEFT_PINKY_MOD` style keys -- plain
+  //      taps that send the finger's assigned modifier.
+  //   2. The hold half of the homey_* home row mods defined below.
+  //
+  // With OPERATING_SYSTEM 'M' set at the top of this file, the swap above
+  // resolves to the macOS order: pinky = Ctrl, middle = Cmd. We deliberately
+  // do NOT port sunaku's runtime macOS layer -- it is an all-&trans overlay
+  // whose only job is this very swap, so on a mac-only setup it is dead
+  // weight. Switching to Linux/Windows means editing OPERATING_SYSTEM, not
+  // pressing a key.
   //
   #ifndef PINKY_FINGER_MOD
     #if OPERATING_SYSTEM == 'M' && !defined(MACOS_USE_GACS)
@@ -376,6 +383,212 @@ behaviors {
   #ifndef RIGHT_INDEX_MOD
   #define RIGHT_INDEX_MOD INDEX_FINGER_MOD
   #endif
+
+  //
+  // Home row mods -- tap for the letter, hold for the finger's modifier.
+  // - https://sunaku.github.io/home-row-mods.html
+  //
+  // LOCAL OVERRIDE: this is a deliberately trimmed port of v52. We take the
+  // 8 base hold-taps and all of their disambiguation, but NOT the 24 chorded
+  // variants (left_ringy_pinky etc.) nor the 8 per-finger layers they live
+  // on. Those exist for one narrow case: you start a two-modifier chord on
+  // ONE hand, the first modifier has already reached the host, and then you
+  // bail out -- upstream unrolls that back into plain letters, we just let
+  // the stray combo through. On macOS the cost of the cases we do not cover
+  // is low, because a modifier pressed and released on its own does nothing
+  // here (no Start menu, no menu-bar focus -- the "flashing mods" problem
+  // sunaku describes is a Windows/Linux problem). If that bail-out case ever
+  // turns out to bite in practice, the chord layers bolt on top of these 8
+  // without changing them.
+  //
+  // Also skipped: ENFORCE_BILATERAL and the *_FORGIVENESS retro-tap options,
+  // all of which are off by default upstream too.
+  //
+  // The four disambiguation mechanisms, in the order they fire:
+  //
+  //   require-prior-idle-ms  While you are actively typing, home row mods
+  //                          are switched off entirely -- a hold started
+  //                          within this window of the last letter resolves
+  //                          to a tap. This is what stops "stress" from
+  //                          turning into Ctrl-S. It costs a deliberate
+  //                          pause before starting any modifier chord.
+  //
+  //   hold-trigger-key-      Bilateral gate: a left-hand modifier only
+  //   positions              registers if the key that follows is on the
+  //                          RIGHT hand, and vice versa. Same-hand rolls
+  //                          therefore cannot produce a modifier at all.
+  //
+  //   hold-trigger-on-       Defers that bilateral check to key release, so
+  //   release                a second modifier on the SAME hand does not
+  //                          instantly fail the first one's check. This is
+  //                          the single property that makes two-modifier
+  //                          chords like Cmd+Shift+<key> possible.
+  //
+  //   flavor "tap-preferred" Hold fires only once tapping-term-ms expires.
+  //                          Pressing another key mid-term does not force an
+  //                          early decision, so ambiguity resolves toward
+  //                          the letter.
+  //
+  // Timings derive from TAPPING_RESOLUTION, which DIFFICULTY_LEVEL at the top
+  // of this file sets (level 4 -> 200ms). Weaker fingers get longer terms:
+  // index 230ms, middle 260ms, ring 290ms, pinky 320ms.
+  //
+  // To retune the home row WITHOUT disturbing the thumbs, override the four
+  // *_HOLDING_TIME defines at the top of this file rather than moving
+  // DIFFICULTY_LEVEL -- THUMB_* and SPACE_* read the same resolution and are
+  // already tuned. Every define here is #ifndef-guarded for exactly that.
+  //
+  // Unlike upstream we do not split these per hand (no LEFT_PINKY_HOLDING_TIME
+  // vs RIGHT_PINKY_HOLDING_TIME); both hands read the same per-finger define.
+  // Add the indirection if the hands ever need different numbers.
+  //
+  #ifndef HOMEY_HOLDING_TYPE
+  #define HOMEY_HOLDING_TYPE "tap-preferred"
+  #endif
+  #ifndef INDEX_HOLDING_TIME
+  #define INDEX_HOLDING_TIME (TAPPING_RESOLUTION + 30)
+  #endif
+  #ifndef MIDDY_HOLDING_TIME
+  #define MIDDY_HOLDING_TIME (TAPPING_RESOLUTION + 60)
+  #endif
+  #ifndef RINGY_HOLDING_TIME
+  #define RINGY_HOLDING_TIME (TAPPING_RESOLUTION + 90)
+  #endif
+  #ifndef PINKY_HOLDING_TIME
+  #define PINKY_HOLDING_TIME (TAPPING_RESOLUTION + 120)
+  #endif
+  //
+  // HOMEY_STREAK_DECAY is the typing-streak lockout described above, and
+  // HOMEY_REPEAT_DECAY is the tap-then-hold window that gives you key auto
+  // repeat (tap D, hold it again within this window -> "dddd", not Cmd).
+  //
+  #ifndef HOMEY_STREAK_DECAY
+  #define HOMEY_STREAK_DECAY TAPPING_RESOLUTION
+  #endif
+  #ifndef HOMEY_REPEAT_DECAY
+  #define HOMEY_REPEAT_DECAY (TAPPING_RESOLUTION + 150)
+  #endif
+
+  //
+  // Physical key positions per hand, for the bilateral gate. These are raw
+  // position indices, not the auto-generated POS_* symbols, because there
+  // are 40 per hand and the numbers are fixed by the hardware -- they cannot
+  // drift the way layer indices can.
+  //
+  // NOTE: the Glove80 numbers its keys row by row ACROSS BOTH halves, so a
+  // hand is not a contiguous range. The left hand is 0-4, 10-15, 22-27,
+  // 34-39, 46-54, 64-71 -- do not "simplify" either list into 0-39 / 40-79.
+  //
+  #define LEFT_HAND_KEYS                                \
+         0  1  2  3  4                                  \
+        10 11 12 13 14 15                               \
+        22 23 24 25 26 27                               \
+        34 35 36 37 38 39                               \
+        46 47 48 49 50 51 52 53 54                      \
+        64 65 66 67 68 69 70 71
+  #define RIGHT_HAND_KEYS                               \
+                        5  6  7  8  9                   \
+                       16 17 18 19 20 21                \
+                       28 29 30 31 32 33                \
+                       40 41 42 43 44 45                \
+        55 56 57 58 59 60 61 62 63                      \
+                       72 73 74 75 76 77 78 79
+
+  //
+  // The 8 hold-taps themselves. Call sites pass both parameters, e.g.
+  // `&left_pinky LEFT_PINKY_MOD A` -- hold sends the modifier, tap sends A.
+  // Passing the mod through from the call site (rather than baking it in)
+  // keeps the keymap readable in the Layout Editor and matches how the
+  // Cursor layer already spells these modifiers.
+  //
+  left_pinky: homey_left_pinky {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <RIGHT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <PINKY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  left_ringy: homey_left_ringy {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <RIGHT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <RINGY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  left_middy: homey_left_middy {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <RIGHT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <MIDDY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  left_index: homey_left_index {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <RIGHT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <INDEX_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  right_pinky: homey_right_pinky {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <LEFT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <PINKY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  right_ringy: homey_right_ringy {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <LEFT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <RINGY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  right_middy: homey_right_middy {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <LEFT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <MIDDY_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
+  right_index: homey_right_index {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = HOMEY_HOLDING_TYPE;
+    hold-trigger-key-positions = <LEFT_HAND_KEYS>;
+    hold-trigger-on-release; // wait for other home row mods
+    tapping-term-ms = <INDEX_HOLDING_TIME>;
+    quick-tap-ms = <HOMEY_REPEAT_DECAY>;
+    require-prior-idle-ms = <HOMEY_STREAK_DECAY>;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
 
   //
   // CapsWord - ported from Pascal Getreuer's extension for QMK
