@@ -85,15 +85,35 @@ def main():
                     site = "%s/%s" % (layer_name, POSITION_NAMES[i])
                     unresolved.setdefault(ref, []).append(site)
 
-    if not unresolved:
-        print("OK: every &behavior referenced by a binding is defined.")
+    # A plain "&kp" binding may only carry a keycode the editor knows. Anything
+    # with a modifier function -- LS(TAB), LA(N4), LC(LEFT) -- has to be wrapped
+    # as a Custom pseudo-behavior instead, or the import is rejected with
+    # "invalid key code". The editor only reports this at import time.
+    unwrapped = []
+    for li, layer_name in enumerate(data["layer_names"]):
+        for i, binding in enumerate(data["layers"][li]):
+            if binding.get("value") != "&kp":
+                continue
+            for p in binding.get("params", []):
+                value = str(p.get("value"))
+                if "(" in value:
+                    unwrapped.append((layer_name, POSITION_NAMES[i], value))
+
+    if not unresolved and not unwrapped:
+        print("OK: every &behavior is defined and every &kp is a plain keycode.")
         return 0
 
-    print("UNRESOLVED references -- the firmware build will fail on these:\n")
-    for ref, sites in sorted(unresolved.items()):
-        print("  &%s" % ref)
-        for site in sites:
-            print("      %s" % site)
+    if unresolved:
+        print("UNRESOLVED references -- the firmware build will fail on these:\n")
+        for ref, sites in sorted(unresolved.items()):
+            print("  &%s" % ref)
+            for site in sites:
+                print("      %s" % site)
+    if unwrapped:
+        print("\nMODIFIER FUNCTIONS IN A PLAIN &kp -- the editor will reject the import.")
+        print("Wrap each as {\"value\": \"Custom\", \"params\": [{\"value\": \"&kp ...\"}]}:\n")
+        for layer_name, pos, value in unwrapped:
+            print("  %-12s %-9s &kp %s" % (layer_name, pos, value))
     return 1
 
 
