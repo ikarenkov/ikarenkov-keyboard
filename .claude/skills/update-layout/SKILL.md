@@ -88,10 +88,13 @@ python3 scripts/check_references.py
 python3 scripts/diff_layout.py
 ```
 
-`check_references.py` verifies that every `&behavior` a binding refers to still
-exists. **Run it whenever a behavior was deleted or renamed** — the Layout Editor
-happily keeps a binding pointing at a behavior that no longer exists, and the
-failure only surfaces much later as
+`check_references.py` catches three things the editor stays quiet about: dangling
+`&behavior` references, modifier functions smuggled into a plain `&kp`, and icon
+names the editor does not ship (it bundles ~100 curated SVGs, not FontAwesome —
+an unknown name renders as a question mark and only your eyes will catch it).
+**Run it whenever a behavior was deleted or renamed, or an icon was added** — the
+Layout Editor happily keeps a binding pointing at a behavior that no longer
+exists, and the failure only surfaces much later as
 
 ```
 devicetree error: /keymap/layer_Lower: undefined node label 'extend_word_left'

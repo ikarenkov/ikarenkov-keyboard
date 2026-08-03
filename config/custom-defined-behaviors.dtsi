@@ -655,23 +655,42 @@ behaviors {
       release-after-ms = <1000>;
       quick-release;
   };
-  // shift_flexible is shared by two physical keys: the pinky Shift
-  // (LH_C5R6, bound directly) and the thumb Shift/Cursor key (LH_T4, via
-  // shift_flexible_cursor below). &skq LSHIFT (sticky, quick-release) on the
-  // single tap is important -- tap-and-release-before-typing still shifts
-  // the next key, no need to physically hold through the letter. Note this
-  // does mean a fast Cmd+Shift+<key> combo can occasionally race (the
-  // tap-dance itself always waits out its own tapping-term before deciding
-  // "just one tap" and firing the sticky Shift, regardless of how it was
-  // reached) -- accepted tradeoff, sticky-tap took priority over combo speed.
-  // Double tap -- real Caps Lock toggle (&kp CAPS), not a "press Shift twice
-  // fast" trick (that relied on some OS/app interpreting the double-tap,
-  // unreliable; a real toggle is unambiguous).
-  shift_flexible: shift_flexible {
-    compatible = "zmk,behavior-tap-dance";
-    #binding-cells = <0>;
-    bindings = <&skq LSHIFT>, <&kp CAPS>;
+  // The pinky used to carry a `shift_flexible` tap-dance -- single tap for
+  // sticky Shift, double tap for Caps Lock. Both are gone from it: sticky
+  // Shift is always taken with the left thumb (LH_T4 below), and Caps Lock
+  // lives on Lower. What the pinky needs is a held Shift, plus somewhere to
+  // put Caps Word, which had no home on a full Base layer.
+  //
+  // &caps_word declares #binding-cells = <0>, but a hold-tap hands one
+  // parameter to each of its two bindings. This wrapper takes the parameter
+  // and ignores it -- the usual way to hang a zero-parameter behavior off one
+  // side of a hold-tap.
+  caps_word_1p: caps_word_one_param {
+    compatible = "zmk,behavior-macro-one-param";
+    #binding-cells = <1>;
+    wait-ms = <0>;
+    tap-ms = <0>;
+    bindings = <&caps_word>;
   };
+  // Hold = plain Shift, tap = Caps Word.
+  //
+  // flavor "hold-preferred" (not "balanced" like the thumb below): pressing
+  // any other key while this one is held resolves to hold AT ONCE, so
+  // Shift+<letter> never waits out the tapping term. That is the opposite of
+  // what the thumb wants, and correct here -- this key exists to be held.
+  // A standalone press-and-release still falls through to the tap branch,
+  // where Caps Word does not care about a few milliseconds.
+  //
+  // Call site passes the modifier and a padding argument that the tap side
+  // discards: `&shift_caps_word LSHIFT 0`.
+  shift_caps_word: shift_caps_word {
+    compatible = "zmk,behavior-hold-tap";
+    #binding-cells = <2>;
+    flavor = "hold-preferred";
+    tapping-term-ms = <200>;
+    bindings = <&kp>, <&caps_word_1p>;
+  };
+  //
   // Hold = momentary Cursor layer access (same &mo pattern as `htr` above,
   // active only while held, not a persistent toggle). Call site needs the
   // real layer as the first arg: `&shift_flexible_cursor LAYER_Cursor 0`
@@ -686,19 +705,18 @@ behaviors {
   // is the interrupting key in both cases and forces an immediate tap
   // resolution.
   //
-  // Tap binding is &skq LSHIFT directly -- NOT shift_flexible (the
-  // tap-dance). Nesting sticky-key three levels deep (hold-tap -> tap-dance
-  // -> sticky-key) hit real ZMK bugs/quirks around sticky-key nested under
-  // hold-tap chains (see e.g. zmkfirmware/zmk#3100) and, independently,
-  // meant the tap-dance's own decision window only even started AFTER this
-  // hold-tap resolved, stacking two decision delays back to back -- by the
-  // time sticky Shift actually reached the host, a fast Cmd+Shift+<key>
-  // combo had often already fired without it. Going hold-tap -> sticky-key
-  // directly (2 levels) fixes both: sticky-key activates immediately once
-  // the hold-tap resolves tap, no second wait. Trade-off: this key alone no
-  // longer double-taps to Caps Lock -- the plain pinky Shift key
-  // (LH_C5R6, bound to shift_flexible directly, no hold-tap involved) still
-  // has full tap-dance + double-tap-to-Caps, unaffected by any of this.
+  // Tap binding is &skq LSHIFT directly, not a nested tap-dance. Nesting
+  // sticky-key three levels deep (hold-tap -> tap-dance -> sticky-key) hit
+  // real ZMK bugs/quirks around sticky-key under hold-tap chains (see e.g.
+  // zmkfirmware/zmk#3100) and, independently, meant the tap-dance's own
+  // decision window only even started AFTER this hold-tap resolved, stacking
+  // two decision delays back to back -- by the time sticky Shift reached the
+  // host, a fast Cmd+Shift+<key> combo had often already fired without it.
+  // Going hold-tap -> sticky-key directly (2 levels) fixes both.
+  //
+  // This is THE sticky Shift of the keymap: tap it and the next keystroke is
+  // shifted, no need to hold through the letter. The pinky is plain held
+  // Shift, and Caps Lock lives on Lower.
   shift_flexible_cursor: shift_flexible_cursor {
     compatible = "zmk,behavior-hold-tap";
     #binding-cells = <2>;
