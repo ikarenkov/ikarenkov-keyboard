@@ -367,9 +367,9 @@
         bindings = <
           ________ ________    WHITE   UG_TAB   UG_DEL   ________ ________ ________ ________ ________
           ________ UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT ________   ________ ________ ________ ________ ________ ________
-          ________ UG_ARROWS UG_ARROWS UG_ARROWS UG_ARROWS     GOLD       GOLD UG_HISTORY   ORANGE   ORANGE UG_HISTORY ________
+          ________ UG_ARROWS UG_ARROWS UG_ARROWS UG_ARROWS     GOLD       GOLD UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT ________
             &trans  UG_CTRL   UG_ALT   UG_GUI UG_SHIFT     GOLD       GOLD UG_ARROWS UG_ARROWS UG_ARROWS UG_ARROWS UG_SHIFT
-          TURQUOIS   PURPLE   PURPLE   PURPLE UG_HISTORY   GOLD   ________ ________ ________     &trans   &trans   &trans       GOLD UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT UG_NAV_SOFT TURQUOIS
+          TURQUOIS   PURPLE   PURPLE   PURPLE UG_HISTORY   GOLD   ________ ________ ________     &trans   &trans   &trans       GOLD UG_HISTORY   ORANGE   ORANGE UG_HISTORY TURQUOIS
           TURQUOIS   PURPLE    LILAC    LILAC UG_HISTORY DULL_GRN DULL_GRN ________     &trans   &trans   &trans   CHARTRSE CHARTRSE CHARTRSE TURQUOIS TURQUOIS
         >;
         layer-id = <LAYER_Cursor>;
