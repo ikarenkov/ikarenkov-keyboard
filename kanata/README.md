@@ -1,0 +1,42 @@
+# kanata — раскладка Glove80 на встроенной клавиатуре MacBook
+
+[kanata](https://github.com/jtroo/kanata) повторяет на встроенной клавиатуре («Apple Internal Keyboard / Trackpad») home row mods и слой Cursor с Glove80 (`../glove80`). Glove80 kanata не трогает.
+
+- `kanata.kbd` — конфиг, на него смотрит симлинк `~/.config/kanata/kanata.kbd`.
+- `launchd/` — автозапуск: демон драйвера и сама kanata. Путь к конфигу в `local.kanata.plist` прописан через `/Users/ikarenkov`: на маке с другим пользователем поправить.
+- `scripts/` — установка по шагам.
+
+# Раскладка
+
+## Home row mods
+
+A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги и защита от ложных срабатываний как на Glove80. Подробности в шапке `kanata.kbd`.
+
+## Cursor layer
+
+Пока держишь левый Cmd. Левый Cmd + пробел остаётся Cmd+Space.
+
+| Ряд | Клавиши |
+|---|---|
+| Цифры | 1 Home, 2 PgDn, 3 PgUp, 4 End, 5 и 6 вставить без форматирования |
+| Верхний | Q W E R ← ↓ ↑ →, T и Y вырезать, U Home, I PgUp, O PgDn, P End |
+| Средний | A S D F Ctrl Opt Cmd Shift, G и H копировать, J K L ; ← ↑ ↓ →, `'` sticky Shift |
+| Нижний | Z выделить всё, X строка, C слово (с Shift — влево), V и M назад, B и N вставить, `,` undo, `.` redo, `/` вперёд |
+
+# Установка на новый мак
+
+1. `zsh kanata/scripts/0-install-kanata.sh` — kanata из Homebrew и симлинк конфига.
+2. `sudo zsh kanata/scripts/1-install-driver.sh` — драйвер Karabiner-DriverKit-VirtualHIDDevice 6.2.0 (этой версии требует kanata 1.12) и его демон. Разрешить драйвер: System Settings → General → Login Items & Extensions → Driver Extensions.
+3. Пробный запуск: `sudo kanata -c ~/.config/kanata/kanata.kbd`. Терминалу нужны два доступа в Privacy & Security: **Input Monitoring** и **Device Control and Data Access** (в старых macOS — Accessibility). Выход — Ctrl+C или физические `lctl+spc+esc`. Окно Keyboard Setup Assistant про pqrs-устройство закрыть кнопкой Quit.
+4. `sudo zsh kanata/scripts/3-enable-autostart.sh` — kanata в launchd. Те же два доступа выдать `/opt/homebrew/bin/kanata`. После `brew upgrade` macOS может держать старый путь: тогда удалить запись и добавить заново.
+
+# Работа
+
+- Проверить конфиг: `kanata --check -c kanata/kanata.kbd`.
+- Перезапустить после правки: `sudo launchctl kickstart -k system/local.kanata`.
+- Выключить: `sudo launchctl bootout system/local.kanata`.
+- Лог: `/Library/Logs/Kanata/kanata.log`.
+
+# Karabiner-Elements
+
+Не запускать одновременно с kanata: он захватывает клавиатуру и может вернуть свой драйвер 5.0.0 вместо 6.2.0. Деинсталлятор Karabiner удаляет и общий драйвер, после него снова пройти шаг 2.

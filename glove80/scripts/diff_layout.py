@@ -37,7 +37,7 @@ def load(spec, default_path):
     if Path(spec).exists():
         return json.loads(Path(spec).read_text(encoding="utf-8")), spec
 
-    rev = spec if ":" in spec else f"{spec}:{default_path}"
+    rev = spec if ":" in spec else f"{spec}:./{default_path}"
     result = subprocess.run(
         ["git", "show", rev],
         cwd=REPO_ROOT,

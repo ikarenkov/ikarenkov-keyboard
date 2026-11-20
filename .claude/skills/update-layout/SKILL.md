@@ -10,6 +10,9 @@ round-trip tooling in `scripts/`. Read `CLAUDE.md` first for the underlying rule
 (`Custom` binding format, browser-verification quirks) — this skill is the
 step-by-step application of those rules.
 
+**All paths and commands below are relative to `glove80/` — `cd glove80` first.**
+The repo root also holds `kanata/` (MacBook built-in keyboard); this skill does not touch it.
+
 ## 0. One layout file, and git is the safety net
 
 `layout.json` (repo root, tracked) is the **only** layout file. There is no separate

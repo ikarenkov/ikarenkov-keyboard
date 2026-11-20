@@ -1,0 +1,105 @@
+;; kanata: home row mods для встроенной клавиатуры MacBook,
+;; повторяют HRM с Glove80 (../glove80, слой Base).
+;;
+;; Glove80 (ZMK)                      -> kanata
+;;   A S D F / J K L ;                -> Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl
+;;   tapping-term index/middy/ringy/pinky 230/260/290/320 -> те же таймауты
+;;   require-prior-idle-ms 200        -> tap-hold-require-prior-idle 200
+;;   quick-tap-ms 350 (автоповтор)    -> (tap-repress-timeout 350)
+;;   hold-trigger-key-positions       -> defhands + tap-hold-opposite-hand-release
+;;   hold-trigger-on-release          -> (same-hand ignore): Cmd+Shift с одной руки
+;;   flavor tap-preferred             -> (timeout hold): долгое удержание = модификатор
+;;
+;; Аварийный выход: lctl+spc+esc (физические клавиши, до ремапа).
+
+(defcfg
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+  tap-hold-require-prior-idle 200
+  ;; Только встроенная клавиатура. Glove80 kanata не трогает.
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+)
+
+(defhands
+  (left  grv 1 2 3 4 5 tab q w e r t caps a s d f g z x c v b)
+  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . /))
+
+(defsrc
+  1    2    3    4    5    6
+  q    w    e    r    t    y    u    i    o    p
+  a    s    d    f    g    h    j    k    l    ;    '
+  z    x    c    v    b    n    m    ,    .    /
+  lmet spc
+)
+
+(defvar
+  index 230
+  middy 260
+  ringy 290
+  pinky 320
+)
+
+;; Пробел, стрелки и прочие клавиши вне defhands (unknown-hand) считаются
+;; «другой рукой» для обеих сторон, как большие пальцы на Glove80:
+;; D + пробел = Cmd+Space, F + стрелка = Shift+стрелка.
+(deftemplate hrm (time tap hold)
+  (tap-hold-opposite-hand-release $time $tap $hold
+    (timeout hold)
+    (same-hand ignore)
+    (unknown-hand hold)
+    (tap-repress-timeout 350))
+)
+
+(defalias
+  a (t! hrm $pinky a lctl)
+  s (t! hrm $ringy s lalt)
+  d (t! hrm $middy d lmet)
+  f (t! hrm $index f lsft)
+  j (t! hrm $index j rsft)
+  k (t! hrm $middy k rmet)
+  l (t! hrm $ringy l ralt)
+  ; (t! hrm $pinky ; rctl)
+
+  ;; Левый Cmd: пока держишь — слой Cursor (как LH_T4 на Glove80).
+  cur (layer-while-held cursor)
+)
+
+;; Cursor layer — копия слоя Cursor с Glove80 (layout.json), насколько хватает клавиш.
+;; Home/End на маке — Cmd+←/→. Выделение слова и строки, как mod-morph в ZMK:
+;; без Shift — вправо, с Shift (F или ') — влево.
+(defalias
+  sall M-a
+  ;; select_word: Opt+→ Opt+← Opt+Shift+→ / с Shift: Opt+← Opt+→ Opt+Shift+←
+  swrd (fork
+    (macro A-right A-left A-S-right)
+    (macro (unshift lalt left) (unshift lalt right) A-left)
+    (lsft rsft))
+  ;; select_line: Home Shift+End / с Shift: End Shift+Home
+  slin (fork
+    (macro M-left M-S-right)
+    (macro (unshift lmet right) M-left)
+    (lsft rsft))
+  ;; sticky Shift на ' (как &sk LSHFT на RH_C6R4)
+  osft (one-shot 2000 lsft)
+)
+
+(deflayer base
+  _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _
+  @a   @s   @d   @f   _    _    @j   @k   @l   @;   _
+  _    _    _    _    _    _    _    _    _    _
+  @cur _
+)
+
+;;  1 Home  2 PgDn  3 PgUp  4 End  5/6 вставить без форматирования
+;;  Q W E R — ← ↓ ↑ →      T/Y вырезать      U Home  I PgUp  O PgDn  P End
+;;  A S D F — Ctrl Opt Cmd Shift   G/H копировать   J K L ; — ← ↑ ↓ →   ' sticky Shift
+;;  Z всё  X строка  C слово  V/M назад  B/N вставить  , undo  . redo  / вперёд
+(deflayer cursor
+  M-left  pgdn    pgup    M-right M-S-v   M-S-v
+  left    down    up      right   M-x     M-x     M-left  pgup    pgdn    M-right
+  lctl    lalt    lmet    lsft    M-c     M-c     left    up      down    right   @osft
+  @sall   @slin   @swrd   M-[     M-v     M-v     M-[     M-z     M-S-z   M-]
+  ;; левый Cmd + пробел остаётся Cmd+Space (Spotlight)
+  _       M-spc
+)
