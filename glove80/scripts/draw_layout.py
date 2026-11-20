@@ -91,8 +91,18 @@ BEHAVIORS = {
 }
 
 
+# Option + arrow is a word jump on macOS (checked in the Universal keylayout:
+# Opt+←/→ output the arrow itself, no symbol)
+WORD_JUMPS = {
+    "_W(LEFT)": "Word ←", "_W(RIGHT)": "Word →",
+    "_W(LS(LEFT))": "Sel word ←", "_W(LS(RIGHT))": "Sel word →",
+}
+
+
 def key_label(code):
     """ZMK keycode (possibly wrapped in modifier functions) -> label."""
+    if code in WORD_JUMPS:
+        return WORD_JUMPS[code]
     m = re.fullmatch(r"(\w+)\((.+)\)", code)
     # Shift + key that types a symbol (US layout): draw the symbol, not ⇧,
     if m and m.group(1) in ("LS", "RS") and m.group(2) in SHIFTED:
@@ -201,7 +211,8 @@ SHORT = {
     "Select word": "Sel word", "Select line": "Sel line", "Select all": "Sel all",
     "Select none": "Desel", "Extend word": "Ext word", "Extend line": "Ext line",
     "Paste plain": "Paste ⁺", "Find next": "Find ↓", "Find prev": "Find ↑",
-    "Forward": "Fwd", "⇧ sticky": "⇧ stk",
+    "Forward": "Fwd", "⇧ sticky": "⇧ stk", "Word ←": "W ←", "Word →": "W →",
+    "Sel word ←": "Sel W ←",
 }
 
 
@@ -249,8 +260,8 @@ def build_combined(layout, title, slots, colors):
                 seen.add(text)
         # a long word in a bottom corner runs off the key: it moves to the bottom
         # middle, which fits next to a one-character legend in the other corner
-        for slot, other in (("s", "right"), ("right", "s")):
-            if len(spec.get(slot, "")) > 2 and len(spec.get(other, "")) <= 2:
+        for slot, other in (("right", "s"), ("s", "right")):
+            if "h" not in spec and len(spec.get(slot, "")) > 2 and len(spec.get(other, "")) <= 2:
                 spec["h"] = spec.pop(slot)
         spec = with_color(spec, base_rgb[i])
         if extra:

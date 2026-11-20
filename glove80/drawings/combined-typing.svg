@@ -242,7 +242,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(1242, 138)" class="key c-008080 keypos-17">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">7</text>
-<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">⌥←</text>
+<text x="0" y="41" class="key c-008080 hold">W ←</text>
 <text x="36" y="26" text-anchor="end" class="key c-008080 right">#</text>
 </g>
 <g transform="translate(1334, 138)" class="key c-008080 keypos-18">
@@ -260,7 +260,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(1518, 184)" class="key c-008080 keypos-20">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">0</text>
-<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">⌥→</text>
+<text x="0" y="41" class="key c-008080 hold">W →</text>
 <text x="36" y="26" text-anchor="end" class="key c-008080 right">~</text>
 </g>
 <g transform="translate(1610, 184)" class="key c-008080 keypos-21">
