@@ -25,11 +25,12 @@
   (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . /))
 
 (defsrc
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
   1    2    3    4    5    6
   tab  q    w    e    r    t    y    u    i    o    p
   a    s    d    f    g    h    j    k    l    ;    '
   lsft z    x    c    v    b    n    m    ,    .    /    rsft
-  lmet spc  rmet
+  lmet spc  rmet fn
 )
 
 (defvar
@@ -91,26 +92,44 @@
     (lsft rsft))
   ;; Tab: зажимает Cmd до отпускания левого Cmd, потом жмёт Tab
   ctab (macro (on-press press-vkey vcmd) 5 tab)
+  ;; fn: держит слой fnrow (F1–F12) и сам уходит в систему
+  fn (multi fn (layer-while-held fnrow))
 )
 
+;; Верхний ряд — как на MacBook без kanata: яркость, Mission Control, Spotlight,
+;; диктовка, «Не беспокоить», музыка, звук. Через виртуальную клавиатуру kanata
+;; эти клавиши приходят как F1–F12, и без явного маппинга macOS видит просто F-клавиши.
 ;; Правый Cmd — Backspace (под большим пальцем, как на Glove80). Cmd справа — K (HRM).
 (deflayer base
+  brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
   _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _
   @a   @s   @d   @f   _    _    @j   @k   @l   @;   _
   @sft _    _    _    _    _    _    _    _    _    _    @rsf
-  @cur _    bspc
+  @cur _    bspc @fn
 )
 
 ;; Пауза: все клавиши обычные, как без kanata. Включается не клавишей, а по TCP
 ;; (`ikmac kbd pause` → ChangeLayer off, `resume` → base): Raycast и Game mode
 ;; ставят встроенную клавиатуру на паузу без sudo и без перезапуска kanata.
 (deflayer off
+  brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
   _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _
-  _    _    _
+  _    _    _    @fn
+)
+
+;; fn зажат: верхний ряд — обычные F1–F12. Сам fn тоже уходит в систему,
+;; поэтому fn+E (эмодзи), fn+Delete, fn+стрелки и Globe работают как раньше.
+(deflayer fnrow
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _
 )
 
 ;;  1 Home  2 PgDn  3 PgUp  4 End  5/6 вставить без форматирования
@@ -119,10 +138,11 @@
 ;;  A S D F — Ctrl Opt Cmd Shift   G/H копировать   J K L ; — ← ↑ ↓ →   ' sticky Shift
 ;;  Z всё  X строка  C слово  V/M назад  B/N вставить  , undo  . redo  / вперёд
 (deflayer cursor
+  brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
   M-left  pgdn    pgup    M-right M-S-v   M-S-v
   @ctab   left    down    up      right   M-x     M-x     M-left  pgup    pgdn    M-right
   lctl    lalt    lmet    lsft    M-c     M-c     left    up      down    right   @sft
   @sft    @sall   @slin   @swrd   M-[     M-v     M-v     M-[     M-z     M-S-z   M-]     @rsf
   ;; левый Cmd + пробел остаётся Cmd+Space (Spotlight)
-  _       M-spc   bspc
+  _       M-spc   bspc    @fn
 )
