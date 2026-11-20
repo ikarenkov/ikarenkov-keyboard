@@ -45,3 +45,7 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 # Karabiner-Elements
 
 Не запускать одновременно с kanata: он захватывает клавиатуру и может вернуть свой драйвер 5.0.0 вместо 6.2.0. Деинсталлятор Karabiner удаляет и общий драйвер, после него снова пройти шаг 2.
+
+# Картинки раскладки
+
+`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). После правки `kanata.kbd` перерисовать.

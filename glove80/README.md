@@ -106,3 +106,7 @@ behaviors {
 - [MoErgo Docs — Custom Device-Tree](https://docs.moergo.com/layout-editor-guide/advanced-usage-custom-device-tree/)
 - [Официальный glove80-zmk-config](https://github.com/moergo-sc/glove80-zmk-config)
 - [Документация ZMK](https://zmk.dev/docs)
+
+## Картинки раскладки
+
+`python3 scripts/draw_layout.py` (из `glove80/`) рисует слои из `layout.json` в `drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Слои сгруппированы в виды (`VIEWS` в скрипте, копия в `drawings/views.json`): `typing` — Base, Cursor, Symbol, Number, Lower, Function; `gaming` — Gaming, где прозрачные клавиши показаны клавишами Base; `system` — Magic. Подписи клавиш — в словарях скрипта; новый алиас из `.dtsi` без подписи нарисуется как есть.
