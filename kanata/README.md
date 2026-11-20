@@ -14,8 +14,8 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 
 ## Shift
 
-- Левый Shift: тап — sticky Shift на 1 секунду до следующей клавиши, удержание — обычный Shift.
-- Правый Shift — Backspace. Shift справа — J (HRM).
+- Оба Shift: тап — sticky Shift на 1 секунду до следующей клавиши, удержание — обычный Shift.
+- Правый Cmd — Backspace, под большим пальцем, как на Glove80. Cmd справа — K (HRM).
 
 ## Cursor layer
 
