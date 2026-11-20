@@ -48,4 +48,4 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 
 # Картинки раскладки
 
-`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). После правки `kanata.kbd` перерисовать.
+`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Цвета берутся с Glove80: клавиша MacBook красится так же, как клавиша с той же подписью горит на Glove80 (слои Cursor и Base). После правки `kanata.kbd` или цветов Glove80 перерисовать.

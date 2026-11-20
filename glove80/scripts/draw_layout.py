@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glove80_positions import format_binding  # noqa: E402
+from rgb_colors import css_class, layer_colors, svg_style  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LAYOUT = REPO_ROOT / "layout.json"
@@ -145,28 +146,47 @@ def binding_label(binding):
     return text
 
 
-def build_yaml(layout, name):
+def with_color(key, color):
+    """Add the key's RGB color as a CSS class (keymap-drawer puts `type` on the rect)."""
+    if not color:
+        return key
+    spec = dict(key) if isinstance(key, dict) else {"t": key}
+    spec["type"] = (spec.get("type", "") + " " + css_class(color)).strip()
+    return spec
+
+
+def build_yaml(layout, name, colors):
     names = layout["layer_names"]
     resolve_to = RESOLVE_TRANS.get(name)
+    layer_rgb = colors.get(name, [None] * 80)
     keys = []
     for i, b in enumerate(layout["layers"][names.index(name)]):
         if resolve_to and b["value"] == "&trans":
             b = layout["layers"][names.index(resolve_to)][i]
-        keys.append(binding_label(b))
+        keys.append(with_color(binding_label(b), layer_rgb[i]))
     return {"layout": {"zmk_keyboard": "glove80"}, "layers": {name: keys}}
 
 
 def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
+    colors = layer_colors(layout["layer_names"])
     layers = sys.argv[1:] or [n for view in VIEWS.values() for n in view]
     OUT_DIR.mkdir(exist_ok=True)
+    tmp = Path(tempfile.mkdtemp())
+    all_colors = {c for layer in colors.values() for c in layer if c}
+    (tmp / "config.yaml").write_text(
+        json.dumps({"draw_config": {"svg_extra_style": svg_style(all_colors)}})
+    )
     for name in layers:
-        with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
-            # JSON is valid YAML, keymap-drawer reads it as is
-            json.dump(build_yaml(layout, name), f, ensure_ascii=False)
+        # JSON is valid YAML, keymap-drawer reads it as is
+        (tmp / "spec.yaml").write_text(
+            json.dumps(build_yaml(layout, name, colors), ensure_ascii=False)
+        )
         out = OUT_DIR / f"{name}.svg"
-        subprocess.run(["keymap", "draw", f.name, "-o", str(out)], check=True)
-        Path(f.name).unlink()
+        subprocess.run(
+            ["keymap", "-c", str(tmp / "config.yaml"), "draw", str(tmp / "spec.yaml"), "-o", str(out)],
+            check=True,
+        )
         print(out.relative_to(REPO_ROOT))
     (OUT_DIR / "views.json").write_text(json.dumps(VIEWS, indent=2) + "\n")
 
