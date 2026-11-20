@@ -26,9 +26,9 @@
 
 (defsrc
   1    2    3    4    5    6
-  q    w    e    r    t    y    u    i    o    p
+  tab  q    w    e    r    t    y    u    i    o    p
   a    s    d    f    g    h    j    k    l    ;    '
-  z    x    c    v    b    n    m    ,    .    /
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
   lmet spc
 )
 
@@ -61,12 +61,21 @@
   ; (t! hrm $pinky ; rctl)
 
   ;; Левый Cmd: пока держишь — слой Cursor (как LH_T4 на Glove80).
-  cur (layer-while-held cursor)
+  ;; При отпускании отпускает и Cmd, который держит Tab для переключателя приложений.
+  cur (multi (layer-while-held cursor) (on-release release-vkey vcmd))
+
+  ;; Shift: тап — sticky Shift на 1 с до следующей клавиши (как &skq на Glove80,
+  ;; release-after-ms 1000 + quick-release), удержание — обычный Shift.
+  sft (one-shot 1000 lsft)
 )
+
+;; Cmd, который остаётся зажатым, пока держишь левый Cmd: так работает
+;; переключатель приложений — Cmd+Tab, Tab, Tab… и отпустить.
+(defvirtualkeys vcmd lmet)
 
 ;; Cursor layer — копия слоя Cursor с Glove80 (layout.json), насколько хватает клавиш.
 ;; Home/End на маке — Cmd+←/→. Выделение слова и строки, как mod-morph в ZMK:
-;; без Shift — вправо, с Shift (F или ') — влево.
+;; без Shift — вправо, с Shift (F, ' или Shift) — влево.
 (defalias
   sall M-a
   ;; select_word: Opt+→ Opt+← Opt+Shift+→ / с Shift: Opt+← Opt+→ Opt+Shift+←
@@ -79,27 +88,29 @@
     (macro M-left M-S-right)
     (macro (unshift lmet right) M-left)
     (lsft rsft))
-  ;; sticky Shift на ' (как &sk LSHFT на RH_C6R4)
-  osft (one-shot 2000 lsft)
+  ;; Tab: зажимает Cmd до отпускания левого Cmd, потом жмёт Tab
+  ctab (macro (on-press press-vkey vcmd) 5 tab)
 )
 
+;; Правый Shift — Backspace. Shift справа остаётся на J (HRM).
 (deflayer base
   _    _    _    _    _    _
-  _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _
   @a   @s   @d   @f   _    _    @j   @k   @l   @;   _
-  _    _    _    _    _    _    _    _    _    _
+  @sft _    _    _    _    _    _    _    _    _    _    bspc
   @cur _
 )
 
 ;;  1 Home  2 PgDn  3 PgUp  4 End  5/6 вставить без форматирования
+;;  Tab — Cmd+Tab (переключатель приложений)
 ;;  Q W E R — ← ↓ ↑ →      T/Y вырезать      U Home  I PgUp  O PgDn  P End
 ;;  A S D F — Ctrl Opt Cmd Shift   G/H копировать   J K L ; — ← ↑ ↓ →   ' sticky Shift
 ;;  Z всё  X строка  C слово  V/M назад  B/N вставить  , undo  . redo  / вперёд
 (deflayer cursor
   M-left  pgdn    pgup    M-right M-S-v   M-S-v
-  left    down    up      right   M-x     M-x     M-left  pgup    pgdn    M-right
-  lctl    lalt    lmet    lsft    M-c     M-c     left    up      down    right   @osft
-  @sall   @slin   @swrd   M-[     M-v     M-v     M-[     M-z     M-S-z   M-]
+  @ctab   left    down    up      right   M-x     M-x     M-left  pgup    pgdn    M-right
+  lctl    lalt    lmet    lsft    M-c     M-c     left    up      down    right   @sft
+  @sft    @sall   @slin   @swrd   M-[     M-v     M-v     M-[     M-z     M-S-z   M-]     bspc
   ;; левый Cmd + пробел остаётся Cmd+Space (Spotlight)
   _       M-spc
 )

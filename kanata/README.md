@@ -12,14 +12,19 @@
 
 A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги и защита от ложных срабатываний как на Glove80. Подробности в шапке `kanata.kbd`.
 
+## Shift
+
+- Левый Shift: тап — sticky Shift на 1 секунду до следующей клавиши, удержание — обычный Shift.
+- Правый Shift — Backspace. Shift справа — J (HRM).
+
 ## Cursor layer
 
-Пока держишь левый Cmd. Левый Cmd + пробел остаётся Cmd+Space.
+Пока держишь левый Cmd. Левый Cmd + пробел остаётся Cmd+Space, левый Cmd + Tab — переключатель приложений: Cmd держится, пока не отпустишь левый Cmd.
 
 | Ряд | Клавиши |
 |---|---|
 | Цифры | 1 Home, 2 PgDn, 3 PgUp, 4 End, 5 и 6 вставить без форматирования |
-| Верхний | Q W E R ← ↓ ↑ →, T и Y вырезать, U Home, I PgUp, O PgDn, P End |
+| Верхний | Tab Cmd+Tab, Q W E R ← ↓ ↑ →, T и Y вырезать, U Home, I PgUp, O PgDn, P End |
 | Средний | A S D F Ctrl Opt Cmd Shift, G и H копировать, J K L ; ← ↑ ↓ →, `'` sticky Shift |
 | Нижний | Z выделить всё, X строка, C слово (с Shift — влево), V и M назад, B и N вставить, `,` undo, `.` redo, `/` вперёд |
 
