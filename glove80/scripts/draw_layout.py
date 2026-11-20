@@ -283,13 +283,29 @@ def combined_style(slots):
 
 def move_corners(svg, key_w):
     half = key_w / 2 - 6
+
     def fix(m):
-        slot = m.group(4)
+        classes, slot, content = m.group(3), m.group(4), m.group(5)
         sx, sy, anchor = CORNERS[slot]
-        y = -half + 10 if sy < 0 else half - 14
-        return f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" style="text-anchor: {anchor}" class="key {m.group(3)}{slot}'
+        text = re.sub(r"<[^>]+>", "", content)
+        # symbols and digits are one character: draw them big and bold so they
+        # are seen; words keep the small size so they fit in the corner
+        size = 11 if len(text) > 2 else 17
+        y = -half + 10 if sy < 0 else half - 12
+        style = (
+            f"text-anchor: {anchor}; dominant-baseline: middle; "
+            f"font-size: {size}px; font-weight: {600 if size == 11 else 700}"
+        )
+        return (
+            f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" style="{style}" '
+            f'class="key {classes}{slot}">{content}</text>'
+        )
+
     return re.sub(
-        r'<text x="(-?[\d.]+)" y="(-?[\d.]+)" class="key ([^"]*?)(left|right|shifted)', fix, svg
+        r'<text x="(-?[\d.]+)" y="(-?[\d.]+)" class="key ([^"]*?)(left|right|shifted)">(.*?)</text>',
+        fix,
+        svg,
+        flags=re.S,
     )
 
 
