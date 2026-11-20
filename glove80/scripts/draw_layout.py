@@ -7,8 +7,9 @@ one SVG per layer into drawings/, plus drawings/views.json with the views
 (typing, gaming, system) — named groups of layers.
 
 Usage:
-    python3 scripts/draw_layout.py            # every layer listed in VIEWS
-    python3 scripts/draw_layout.py Cursor     # one layer
+    python3 scripts/draw_layout.py              # every layer listed in VIEWS
+    python3 scripts/draw_layout.py Cursor       # one layer
+    python3 scripts/draw_layout.py --combined   # COMBINED: several layers on one picture
 
 Needs the `keymap` CLI: `uv tool install keymap-drawer`.
 """
@@ -167,9 +168,115 @@ def build_yaml(layout, name, colors):
     return {"layout": {"zmk_keyboard": "glove80"}, "layers": {name: keys}}
 
 
+# Combined pictures: several layers on one keyboard. Center — the base layer
+# (with its hold legend), corners — what the key does on the other layers.
+# Legend slot -> (layer, text color). Background is the base layer's RGB, faded.
+COMBINED = {
+    "Typing": {
+        "t": ("Base", None),
+        "left": ("Cursor", "#0f7a45"),
+        "shifted": ("Symbol", "#0b5f8a"),
+        "right": ("Number", "#a05a00"),
+    },
+}
+# Corner legends are small: long names get short ones
+SHORT = {
+    "Select word": "Sel word", "Select line": "Sel line", "Select all": "Sel all",
+    "Select none": "Desel", "Extend word": "Ext word", "Extend line": "Ext line",
+    "Paste plain": "Paste ⁺", "Find next": "Find ↓", "Find prev": "Find ↑",
+    "Forward": "Fwd", "⇧ sticky": "⇧ stk",
+}
+
+
+def legend(key):
+    if isinstance(key, dict):
+        if key.get("type") == "trans":
+            return None
+        key = key.get("t")
+    return SHORT.get(key, key) or None
+
+
+def build_combined(layout, title, slots, colors):
+    names = layout["layer_names"]
+    base_layer = slots["t"][0]
+    base = layout["layers"][names.index(base_layer)]
+    base_rgb = colors.get(base_layer, [None] * 80)
+    keys = []
+    for i, b in enumerate(base):
+        center = binding_label(b)
+        spec = dict(center) if isinstance(center, dict) else {"t": center}
+        spec.pop("type", None)
+        for slot, (layer, _) in slots.items():
+            if slot == "t":
+                continue
+            text = legend(binding_label(layout["layers"][names.index(layer)][i]))
+            # the same action on two layers (Number repeats Cursor's PgUp/PgDn) is drawn once
+            if text and text not in (spec.get("t"), spec.get("left"), spec.get("s"), spec.get("right")):
+                spec["s" if slot == "shifted" else slot] = text
+        keys.append(with_color(spec, base_rgb[i]))
+    legend_line = " · ".join(
+        f"{ {'left': '◀', 'shifted': '▲', 'right': '▶'}[slot]} {layer}"
+        for slot, (layer, _) in slots.items() if slot != "t"
+    )
+    return {"layout": {"zmk_keyboard": "glove80"}, "layers": {f"{title}: {legend_line}": keys}}
+
+
+def combined_style(slots):
+    rules = [
+        "text.left, text.right, text.shifted { font-size: 11px; font-weight: 600; }",
+        "text.tap { font-size: 15px; }",
+    ]
+    for slot, (_, color) in slots.items():
+        if color:
+            rules.append(f"text.{slot} {{ fill: {color}; }}")
+    return "\n".join(rules)
+
+
+# Where the corner legends go on a combined key: Cursor top-left, Number
+# top-right, Symbol bottom-left. The hold legend keeps the bottom middle.
+CORNERS = {"left": (-1, -1, "start"), "right": (1, -1, "end"), "shifted": (-1, 1, "start")}
+
+
+def move_corners(svg, key_w):
+    half = key_w / 2 - 6
+    def fix(m):
+        slot = m.group(4)
+        sx, sy, anchor = CORNERS[slot]
+        y = -half + 10 if sy < 0 else half - 18
+        return f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" text-anchor="{anchor}" class="key {m.group(3)}{slot}'
+    return re.sub(
+        r'<text x="(-?[\d.]+)" y="(-?[\d.]+)" class="key ([^"]*?)(left|right|shifted)', fix, svg
+    )
+
+
+def draw(spec, config, out, tmp):
+    # JSON is valid YAML, keymap-drawer reads it as is
+    (tmp / "spec.yaml").write_text(json.dumps(spec, ensure_ascii=False))
+    (tmp / "config.yaml").write_text(json.dumps({"draw_config": config}))
+    subprocess.run(
+        ["keymap", "-c", str(tmp / "config.yaml"), "draw", str(tmp / "spec.yaml"), "-o", str(out)],
+        check=True,
+    )
+    print(out.relative_to(REPO_ROOT))
+
+
 def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     colors = layer_colors(layout["layer_names"])
+    if sys.argv[1:] == ["--combined"]:
+        OUT_DIR.mkdir(exist_ok=True)
+        tmp = Path(tempfile.mkdtemp())
+        all_colors = {c for layer in colors.values() for c in layer if c}
+        for title, slots in COMBINED.items():
+            config = {
+                "svg_extra_style": svg_style(all_colors, fade=0.2) + "\n" + combined_style(slots),
+                "key_w": 92, "key_h": 92, "inner_pad_w": 3, "inner_pad_h": 3,
+            }
+            spec = build_combined(layout, title, slots, colors)
+            out = OUT_DIR / f"combined-{title.lower()}.svg"
+            draw(spec, config, out, tmp)
+            out.write_text(move_corners(out.read_text(encoding="utf-8"), config["key_w"]))
+        return
     layers = sys.argv[1:] or [n for view in VIEWS.values() for n in view]
     OUT_DIR.mkdir(exist_ok=True)
     tmp = Path(tempfile.mkdtemp())

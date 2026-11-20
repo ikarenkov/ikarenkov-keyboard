@@ -82,7 +82,7 @@ def css_class(color):
     return "c-" + color[1:]
 
 
-def svg_style(colors):
+def svg_style(colors, fade=0.35):
     """CSS for keymap-drawer: a soft fill and a stronger border per color."""
     rules = []
     for color in sorted(set(colors)):
@@ -90,7 +90,7 @@ def svg_style(colors):
         # white keys (Space, Tab) would vanish on the white page: grey border
         stroke = "#9a9a9a" if min(r, g, b) > 0xe0 else tint(color, 0.85)
         rules.append(
-            f"rect.{css_class(color)} {{ fill: {tint(color, 0.35)}; "
+            f"rect.{css_class(color)} {{ fill: {tint(color, fade)}; "
             f"stroke: {stroke}; stroke-width: 1.5; }}"
         )
     return "\n".join(rules)
