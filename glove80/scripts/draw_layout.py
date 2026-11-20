@@ -322,6 +322,14 @@ def draw(spec, config, out, tmp):
     print(out.relative_to(REPO_ROOT))
 
 
+def write_png(svg):
+    """PNG next to the SVG: viewers that ignore keymap-drawer's CSS classes
+    (Raycast markdown in ikmac's Keyboard Layouts) need a raster copy."""
+    png = svg.with_suffix(".png")
+    subprocess.run(["rsvg-convert", "-z", "2", "-b", "white", str(svg), "-o", str(png)], check=True)
+    return png
+
+
 def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     colors = layer_colors(layout["layer_names"])
@@ -338,6 +346,7 @@ def main():
             out = OUT_DIR / f"combined-{title.lower()}.svg"
             draw(spec, config, out, tmp)
             out.write_text(move_corners(out.read_text(encoding="utf-8"), config["key_w"]))
+            write_png(out)
         return
     layers = sys.argv[1:] or [n for view in VIEWS.values() for n in view]
     OUT_DIR.mkdir(exist_ok=True)
@@ -356,6 +365,7 @@ def main():
             ["keymap", "-c", str(tmp / "config.yaml"), "draw", str(tmp / "spec.yaml"), "-o", str(out)],
             check=True,
         )
+        write_png(out)
         print(out.relative_to(REPO_ROOT))
     (OUT_DIR / "views.json").write_text(json.dumps(VIEWS, indent=2) + "\n")
 

@@ -41,6 +41,7 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 - Перезапустить после правки: `sudo launchctl kickstart -k system/local.kanata`.
 - Выключить: `sudo launchctl bootout system/local.kanata`.
 - Лог: `/Library/Logs/Kanata/kanata.log`.
+- Пауза (все клавиши обычные, слой `off`): `ikmac kbd pause`, снять — `ikmac kbd resume`, переключить — `ikmac kbd toggle`; там же `ikmac kbd status` (проверки) и `ikmac kbd reload` (перечитать конфиг). Без sudo: ikmac говорит с kanata по TCP, поэтому kanata должна быть запущена с `--port 127.0.0.1:5829` — в `launchd/local.kanata.plist` он уже есть, при ручном запуске добавить. Из Raycast — «Mac Modes» → «Keyboard (kanata)» и «Toggle Keyboard Remap».
 
 # Karabiner-Elements
 
@@ -48,4 +49,4 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 
 # Картинки раскладки
 
-`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Цвета берутся с Glove80: клавиша MacBook красится так же, как клавиша с той же подписью горит на Glove80 (слои Cursor и Base). После правки `kanata.kbd` или цветов Glove80 перерисовать.
+`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Цвета берутся с Glove80: клавиша MacBook красится так же, как клавиша с той же подписью горит на Glove80 (слои Cursor и Base). Рядом с каждым SVG кладётся PNG (его показывает Raycast-команда ikmac «Keyboard Layouts»). После правки `kanata.kbd` или цветов Glove80 перерисовать.

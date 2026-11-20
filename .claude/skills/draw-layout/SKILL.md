@@ -19,6 +19,9 @@ cd glove80 && python3 scripts/draw_layout.py && python3 scripts/draw_layout.py -
 cd .. && python3 kanata/scripts/draw_layout.py
 ```
 
+Every SVG gets a `.png` next to it (`write_png()`, `rsvg-convert -z 2 -b white`): ikmac's Raycast
+command «Keyboard Layouts» shows the PNG, commit both.
+
 The pictures are drawn from the working tree, so a draft `layout.json` lands in them too.
 Commit drawings together with the change they show.
 

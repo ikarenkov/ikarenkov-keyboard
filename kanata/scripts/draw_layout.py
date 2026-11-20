@@ -185,6 +185,7 @@ def main():
             ["keymap", "-c", str(tmp / "config.yaml"), "draw", str(tmp / "spec.yaml"), "-o", str(out)],
             check=True,
         )
+        glove80.write_png(out)
         print(out.relative_to(KANATA_DIR))
 
 
