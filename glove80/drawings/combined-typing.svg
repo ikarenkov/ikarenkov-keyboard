@@ -362,7 +362,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(322, 322)" class="key c-00ff00 keypos-37">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff00"/>
 <text x="0" y="0" class="key c-00ff00 tap">⌘</text>
-<text x="-36" y="26" text-anchor="start" class="key c-00ff00 shifted">⇧-</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff00 shifted">_</text>
 </g>
 <g transform="translate(414, 322)" class="key c-ffff00 keypos-38">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffff00"/>
@@ -426,7 +426,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(138, 460)" class="key c-99f5ff dim keypos-47">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">Z</text>
-<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">⇧,</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">&lt;</text>
 <text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Sel all</text>
 </g>
 <g transform="translate(230, 414)" class="key c-99f5ff dim keypos-48">
@@ -445,7 +445,7 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">V</text>
 <text x="0" y="41" class="key c-99f5ff dim hold">Find</text>
-<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">⇧.</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">&gt;</text>
 <text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Back</text>
 </g>
 <g transform="translate(506, 414)" class="key c-99f5ff dim keypos-51">
@@ -554,7 +554,7 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">→</text>
 <text x="0" y="41" class="key c-00ff68 hold">Find ↓</text>
-<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">⇧=</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">+</text>
 <text x="0" y="-30" text-anchor="middle" class="key c-00ff68 left">Fwd</text>
 </g>
 <g transform="translate(516, 570) rotate(20.0)" class="key c-6b1fce keypos-69">

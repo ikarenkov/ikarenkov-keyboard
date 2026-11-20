@@ -286,7 +286,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(196, 196)" class="key c-008080 keypos-37">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
-<text x="0" y="0" class="key c-008080 tap">⇧-</text>
+<text x="0" y="0" class="key c-008080 tap">_</text>
 </g>
 <g transform="translate(252, 196)" class="key c-008080 keypos-38">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
@@ -326,7 +326,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(84, 280)" class="key c-008080 keypos-47">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
-<text x="0" y="0" class="key c-008080 tap">⇧,</text>
+<text x="0" y="0" class="key c-008080 tap">&lt;</text>
 </g>
 <g transform="translate(140, 252)" class="key c-008080 keypos-48">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
@@ -338,7 +338,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(252, 252)" class="key c-008080 keypos-50">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
-<text x="0" y="0" class="key c-008080 tap">⇧.</text>
+<text x="0" y="0" class="key c-008080 tap">&gt;</text>
 </g>
 <g transform="translate(308, 252)" class="key c-008080 keypos-51">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
@@ -408,7 +408,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(252, 308)" class="key c-008080 keypos-68">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
-<text x="0" y="0" class="key c-008080 tap">⇧=</text>
+<text x="0" y="0" class="key c-008080 tap">+</text>
 </g>
 <g transform="translate(314, 347) rotate(20.0)" class="key c-008080 keypos-69">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>

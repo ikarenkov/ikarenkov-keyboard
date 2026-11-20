@@ -62,6 +62,13 @@ KEYS = {
     "KP_MINUS": "-", "KP_PLUS": "+", "KP_MULTIPLY": "*", "KP_SLASH": "/",
     "COPY": "Copy",
 }
+# What Shift + key types on the US layout
+SHIFTED = {
+    "COMMA": "<", "DOT": ">", "FSLH": "?", "SEMI": ":", "SQT": '"', "LBKT": "{",
+    "RBKT": "}", "BSLH": "|", "GRAVE": "~", "MINUS": "_", "EQUAL": "+",
+    "N1": "!", "N2": "@", "N3": "#", "N4": "$", "N5": "%", "N6": "^", "N7": "&",
+    "N8": "*", "N9": "(", "N0": ")",
+}
 # Aliases from config/custom-defined-behaviors.dtsi
 ALIASES = {
     "_COPY": "Copy", "_CUT": "Cut", "_PASTE": "Paste", "_PASTE_PLAIN": "Paste plain",
@@ -87,6 +94,9 @@ BEHAVIORS = {
 def key_label(code):
     """ZMK keycode (possibly wrapped in modifier functions) -> label."""
     m = re.fullmatch(r"(\w+)\((.+)\)", code)
+    # Shift + key that types a symbol (US layout): draw the symbol, not ⇧,
+    if m and m.group(1) in ("LS", "RS") and m.group(2) in SHIFTED:
+        return SHIFTED[m.group(2)]
     if m and m.group(1) in MODS:
         return MODS[m.group(1)] + key_label(m.group(2))
     if code in ALIASES:

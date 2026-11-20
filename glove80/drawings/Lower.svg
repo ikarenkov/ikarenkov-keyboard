@@ -214,7 +214,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(700, 84)" class="key c-008080 keypos-16">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-008080"/>
-<text x="0" y="0" class="key c-008080 tap">⇧9</text>
+<text x="0" y="0" class="key c-008080 tap">(</text>
 </g>
 <g transform="translate(756, 84)" class="key keypos-17">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -310,7 +310,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(700, 196)" class="key c-ffd900 keypos-40">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">⇧5</text>
+<text x="0" y="0" class="key c-ffd900 tap">%</text>
 </g>
 <g transform="translate(756, 196)" class="key c-ffff00 keypos-41">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffff00"/>
