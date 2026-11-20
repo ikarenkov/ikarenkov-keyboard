@@ -102,6 +102,17 @@
   @cur _    bspc
 )
 
+;; Пауза: все клавиши обычные, как без kanata. Включается не клавишей, а по TCP
+;; (`ikmac kbd pause` → ChangeLayer off, `resume` → base): Raycast и Game mode
+;; ставят встроенную клавиатуру на паузу без sudo и без перезапуска kanata.
+(deflayer off
+  _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _
+)
+
 ;;  1 Home  2 PgDn  3 PgUp  4 End  5/6 вставить без форматирования
 ;;  Tab — Cmd+Tab (переключатель приложений)
 ;;  Q W E R — ← ↓ ↑ →      T/Y вырезать      U Home  I PgUp  O PgDn  P End

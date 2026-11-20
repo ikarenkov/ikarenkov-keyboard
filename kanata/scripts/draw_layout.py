@@ -140,7 +140,8 @@ def main():
     colors = glove80_colors()
     forms = blocks(tokens(CONFIG.read_text(encoding="utf-8")))
     src = next(body for name, body in forms if name == "defsrc")
-    layers = [(body[0], body[1:]) for name, body in forms if name == "deflayer"]
+    # "off" is the pause layer: every key plain, nothing to draw
+    layers = [(body[0], body[1:]) for name, body in forms if name == "deflayer" and body[0] != "off"]
 
     hrm = {}
     for name, body in forms:

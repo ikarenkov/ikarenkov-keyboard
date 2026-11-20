@@ -8,6 +8,9 @@
   <array>
     <string>/opt/homebrew/bin/kanata</string>
     <string>--no-wait</string>
+    <!-- TCP только на localhost: ikmac kbd ставит на паузу и читает слой без sudo -->
+    <string>--port</string>
+    <string>127.0.0.1:5829</string>
     <string>-c</string>
     <string>/Users/ikarenkov/.config/kanata/kanata.kbd</string>
   </array>
