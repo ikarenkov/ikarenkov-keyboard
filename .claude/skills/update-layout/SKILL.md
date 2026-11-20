@@ -160,6 +160,8 @@ The commit is what promotes a draft to confirmed state, so it is no longer optio
 bookkeeping. Still ask before committing, per standing project rules — but do ask,
 rather than leaving a verified change sitting uncommitted.
 
+Redraw the pictures in the same commit — skill `draw-layout` (`.claude/skills/draw-layout/`).
+
 If it did **not** work, revert instead:
 
 ```sh

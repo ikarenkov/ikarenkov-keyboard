@@ -8,6 +8,8 @@
   с Glove80. Установка и работа — [kanata/README.md](kanata/README.md). Конфиг проверять
   `kanata --check -c kanata/kanata.kbd`; команды с `sudo` запускает пользователь.
   Меняешь HRM или Cursor на Glove80 — спроси, переносить ли правку в `kanata/kanata.kbd`.
+- **Картинки раскладок** (`glove80/drawings/`, `kanata/drawings/`) генерируются скриптами,
+  руками не правятся — скилл `draw-layout`.
 
 Контекст и справочник по кастомному коду Glove80 — в [glove80/README.md](glove80/README.md).
 Открытые задачи — в [glove80/BACKLOG.md](glove80/BACKLOG.md). Остальное в этом файле — про то,
