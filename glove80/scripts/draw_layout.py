@@ -168,8 +168,11 @@ def build_yaml(layout, name, colors):
     return {"layout": {"zmk_keyboard": "glove80"}, "layers": {name: keys}}
 
 
-# Combined pictures: several layers on one keyboard. Center — the base layer
-# (with its hold legend), corners — what the key does on the other layers.
+# Combined pictures: several layers on one keyboard. Every layer gets its own
+# row on the key, so long names do not run into each other:
+#   top — Cursor (the long words, full key width),
+#   middle — the base layer: the modifier on home row mods, the letter dimmed,
+#   bottom-left — Symbol, bottom-right — Number (both short).
 # Legend slot -> (layer, text color). Background is the base layer's RGB, faded.
 COMBINED = {
     "Typing": {
@@ -179,7 +182,11 @@ COMBINED = {
         "right": ("Number", "#a05a00"),
     },
 }
-# Corner legends are small: long names get short ones
+SLOT_MARK = {"left": "▲", "shifted": "◣", "right": "◢"}
+# slot -> (x as a share of the half key, y top/bottom, text-anchor)
+CORNERS = {"left": (0, -1, "middle"), "shifted": (-1, 1, "start"), "right": (1, 1, "end")}
+MOD_GLYPHS = {"⌃", "⌥", "⌘", "⇧"}
+# Small legends: long names get short ones
 SHORT = {
     "Select word": "Sel word", "Select line": "Sel line", "Select all": "Sel all",
     "Select none": "Desel", "Extend word": "Ext word", "Extend line": "Ext line",
@@ -196,6 +203,23 @@ def legend(key):
     return SHORT.get(key, key) or None
 
 
+def center_of(key):
+    """Middle of a combined key: the modifier of a home row mod, a dimmed letter,
+    or the key itself (layer keys, Esc, arrows…)."""
+    spec = dict(key) if isinstance(key, dict) else {"t": key}
+    spec.pop("type", None)
+    hold = spec.pop("h", None)
+    if hold in MOD_GLYPHS:
+        return {"t": hold}, None
+    text = spec.get("t") or ""
+    if hold:
+        # thumbs: "Space" with Symbol on hold — keep both in the middle
+        spec["t"] = f"{text}/{hold}" if text else hold
+    if len(text) == 1 and text.isalpha():
+        return spec, "dim"
+    return spec, None
+
+
 def build_combined(layout, title, slots, colors):
     names = layout["layer_names"]
     base_layer = slots["t"][0]
@@ -203,20 +227,28 @@ def build_combined(layout, title, slots, colors):
     base_rgb = colors.get(base_layer, [None] * 80)
     keys = []
     for i, b in enumerate(base):
-        center = binding_label(b)
-        spec = dict(center) if isinstance(center, dict) else {"t": center}
-        spec.pop("type", None)
+        spec, extra = center_of(binding_label(b))
+        seen = {spec.get("t")}
         for slot, (layer, _) in slots.items():
             if slot == "t":
                 continue
             text = legend(binding_label(layout["layers"][names.index(layer)][i]))
             # the same action on two layers (Number repeats Cursor's PgUp/PgDn) is drawn once
-            if text and text not in (spec.get("t"), spec.get("left"), spec.get("s"), spec.get("right")):
+            if text and text not in seen:
                 spec["s" if slot == "shifted" else slot] = text
-        keys.append(with_color(spec, base_rgb[i]))
+                seen.add(text)
+        # a long word in a bottom corner runs off the key: it moves to the bottom
+        # middle, which fits next to a one-character legend in the other corner
+        for slot, other in (("s", "right"), ("right", "s")):
+            if len(spec.get(slot, "")) > 2 and len(spec.get(other, "")) <= 2:
+                spec["h"] = spec.pop(slot)
+        spec = with_color(spec, base_rgb[i])
+        if extra:
+            spec = dict(spec) if isinstance(spec, dict) else {"t": spec}
+            spec["type"] = (spec.get("type", "") + " " + extra).strip()
+        keys.append(spec)
     legend_line = " · ".join(
-        f"{ {'left': '◀', 'shifted': '▲', 'right': '▶'}[slot]} {layer}"
-        for slot, (layer, _) in slots.items() if slot != "t"
+        f"{SLOT_MARK[slot]} {layer}" for slot, (layer, _) in slots.items() if slot != "t"
     )
     return {"layout": {"zmk_keyboard": "glove80"}, "layers": {f"{title}: {legend_line}": keys}}
 
@@ -224,7 +256,9 @@ def build_combined(layout, title, slots, colors):
 def combined_style(slots):
     rules = [
         "text.left, text.right, text.shifted { font-size: 11px; font-weight: 600; }",
-        "text.tap { font-size: 15px; }",
+        "text.tap { font-size: 16px; }",
+        "text.tap.dim { fill: #9aa3ab; font-size: 13px; }",
+        "text.hold { font-size: 11px; font-weight: 600; fill: #3d4852; }",
     ]
     for slot, (_, color) in slots.items():
         if color:
@@ -232,17 +266,12 @@ def combined_style(slots):
     return "\n".join(rules)
 
 
-# Where the corner legends go on a combined key: Cursor top-left, Number
-# top-right, Symbol bottom-left. The hold legend keeps the bottom middle.
-CORNERS = {"left": (-1, -1, "start"), "right": (1, -1, "end"), "shifted": (-1, 1, "start")}
-
-
 def move_corners(svg, key_w):
     half = key_w / 2 - 6
     def fix(m):
         slot = m.group(4)
         sx, sy, anchor = CORNERS[slot]
-        y = -half + 10 if sy < 0 else half - 18
+        y = -half + 10 if sy < 0 else half - 14
         return f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" text-anchor="{anchor}" class="key {m.group(3)}{slot}'
     return re.sub(
         r'<text x="(-?[\d.]+)" y="(-?[\d.]+)" class="key ([^"]*?)(left|right|shifted)', fix, svg

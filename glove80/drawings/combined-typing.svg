@@ -146,12 +146,14 @@ rect.c-ffd900 { fill: #fff7cc; stroke: #ffdf26; stroke-width: 1.5; }
 rect.c-ffff00 { fill: #ffffcc; stroke: #ffff26; stroke-width: 1.5; }
 rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }
 text.left, text.right, text.shifted { font-size: 11px; font-weight: 600; }
-text.tap { font-size: 15px; }
+text.tap { font-size: 16px; }
+text.tap.dim { fill: #9aa3ab; font-size: 13px; }
+text.hold { font-size: 11px; font-weight: 600; fill: #3d4852; }
 text.left { fill: #0f7a45; }
 text.shifted { fill: #0b5f8a; }
 text.right { fill: #a05a00; }</style>
-<g transform="translate(30, 0)" class="layer-Typing: ◀ Cursor · ▲ Symbol · ▶ Number">
-<text x="0" y="28" class="label" id="Typing:--Cursor---Symbol---Number">Typing: ◀ Cursor · ▲ Symbol · ▶ Number:</text>
+<g transform="translate(30, 0)" class="layer-Typing: ▲ Cursor · ◣ Symbol · ◢ Number">
+<text x="0" y="28" class="label" id="Typing:--Cursor---Symbol---Number">Typing: ▲ Cursor · ◣ Symbol · ◢ Number:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(46, 92)" class="key c-0000ff keypos-0">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-0000ff"/>
@@ -164,17 +166,17 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(230, 46)" class="key c-0000ff keypos-2">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-0000ff"/>
 <text x="0" y="0" class="key c-0000ff tap">F3</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-0000ff left">Ins</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-0000ff left">Ins</text>
 </g>
 <g transform="translate(322, 46)" class="key c-0000ff keypos-3">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-0000ff"/>
 <text x="0" y="0" class="key c-0000ff tap">F4</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-0000ff left">⇧⇥</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-0000ff left">⇧⇥</text>
 </g>
 <g transform="translate(414, 46)" class="key c-0000ff keypos-4">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-0000ff"/>
 <text x="0" y="0" class="key c-0000ff tap">F5</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-0000ff left">⌦</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-0000ff left">⌦</text>
 </g>
 <g transform="translate(1242, 46)" class="key c-0000ff keypos-5">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-0000ff"/>
@@ -199,290 +201,279 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(46, 184)" class="key c-008080 keypos-10">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">=</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">`</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">`</text>
 </g>
 <g transform="translate(138, 184)" class="key c-008080 keypos-11">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">1</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">,</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">Home</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">,</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">Home</text>
 </g>
 <g transform="translate(230, 138)" class="key c-008080 keypos-12">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">2</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">^</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">PgDn</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">^</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">PgDn</text>
 </g>
 <g transform="translate(322, 138)" class="key c-008080 keypos-13">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">3</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">$</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">PgUp</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">$</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">PgUp</text>
 </g>
 <g transform="translate(414, 138)" class="key c-008080 keypos-14">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">4</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">End</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">End</text>
 </g>
 <g transform="translate(506, 138)" class="key c-008080 keypos-15">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">5</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">.</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">Paste ⁺</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">.</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">Paste ⁺</text>
 </g>
 <g transform="translate(1150, 138)" class="key c-008080 keypos-16">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">6</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-008080 left">Paste ⁺</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">=</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-008080 left">Paste ⁺</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">=</text>
 </g>
 <g transform="translate(1242, 138)" class="key c-008080 keypos-17">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">7</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">⌥←</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">#</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">⌥←</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">#</text>
 </g>
 <g transform="translate(1334, 138)" class="key c-008080 keypos-18">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">8</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">Copy</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">$</text>
+<text x="0" y="41" class="key c-008080 hold">Copy</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">$</text>
 </g>
 <g transform="translate(1426, 138)" class="key c-008080 keypos-19">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">9</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">Paste</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">^</text>
+<text x="0" y="41" class="key c-008080 hold">Paste</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">^</text>
 </g>
 <g transform="translate(1518, 184)" class="key c-008080 keypos-20">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">0</text>
-<text x="-36" y="22" text-anchor="start" class="key c-008080 shifted">⌥→</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">~</text>
+<text x="-36" y="26" text-anchor="start" class="key c-008080 shifted">⌥→</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">~</text>
 </g>
 <g transform="translate(1610, 184)" class="key c-008080 keypos-21">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">-</text>
-<text x="36" y="-30" text-anchor="end" class="key c-008080 right">!</text>
+<text x="36" y="26" text-anchor="end" class="key c-008080 right">!</text>
 </g>
 <g transform="translate(46, 276)" class="key c-ffffff keypos-22">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
 <text x="0" y="0" class="key c-ffffff tap">⇥</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffffff shifted">!</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffffff shifted">!</text>
 </g>
-<g transform="translate(138, 276)" class="key c-99f5ff keypos-23">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">Q</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">[</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">←</text>
+<g transform="translate(138, 276)" class="key c-99f5ff dim keypos-23">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">Q</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">[</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">←</text>
 </g>
-<g transform="translate(230, 230)" class="key c-99f5ff keypos-24">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">W</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">{</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">↓</text>
+<g transform="translate(230, 230)" class="key c-99f5ff dim keypos-24">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">W</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">{</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">↓</text>
 </g>
-<g transform="translate(322, 230)" class="key c-99f5ff keypos-25">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">E</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">}</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">↑</text>
+<g transform="translate(322, 230)" class="key c-99f5ff dim keypos-25">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">E</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">}</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">↑</text>
 </g>
-<g transform="translate(414, 230)" class="key c-99f5ff keypos-26">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">R</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">]</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">→</text>
+<g transform="translate(414, 230)" class="key c-99f5ff dim keypos-26">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">R</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">]</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">→</text>
 </g>
-<g transform="translate(506, 230)" class="key c-99f5ff keypos-27">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">T</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">?</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Cut</text>
+<g transform="translate(506, 230)" class="key c-99f5ff dim keypos-27">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">T</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">?</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Cut</text>
 </g>
-<g transform="translate(1150, 230)" class="key c-99f5ff keypos-28">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">Y</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">`</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Cut</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">,</text>
+<g transform="translate(1150, 230)" class="key c-99f5ff dim keypos-28">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">Y</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">`</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Cut</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">,</text>
 </g>
-<g transform="translate(1242, 230)" class="key c-99f5ff keypos-29">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">U</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">←</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Home</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">7</text>
+<g transform="translate(1242, 230)" class="key c-99f5ff dim keypos-29">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">U</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">←</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Home</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">7</text>
 </g>
-<g transform="translate(1334, 230)" class="key c-99f5ff keypos-30">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">I</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">↑</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">PgUp</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">8</text>
+<g transform="translate(1334, 230)" class="key c-99f5ff dim keypos-30">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">I</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">↑</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">PgUp</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">8</text>
 </g>
-<g transform="translate(1426, 230)" class="key c-99f5ff keypos-31">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">O</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">↓</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">PgDn</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">9</text>
+<g transform="translate(1426, 230)" class="key c-99f5ff dim keypos-31">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">O</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">↓</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">PgDn</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">9</text>
 </g>
-<g transform="translate(1518, 276)" class="key c-99f5ff keypos-32">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">P</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">→</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">End</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">:</text>
+<g transform="translate(1518, 276)" class="key c-99f5ff dim keypos-32">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">P</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">→</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">End</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">:</text>
 </g>
 <g transform="translate(1610, 276)" class="key c-99f5ff keypos-33">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">[</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">Home</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">%</text>
+<text x="0" y="41" class="key c-99f5ff hold">Home</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">%</text>
 </g>
 <g transform="translate(46, 368)" class="key c-ff0000 keypos-34">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff0000"/>
 <text x="0" y="0" class="key c-ff0000 tap">Esc</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff0000 shifted">#</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ff0000 shifted">#</text>
 </g>
 <g transform="translate(138, 368)" class="key c-ff00ff keypos-35">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff00ff"/>
-<text x="0" y="0" class="key c-ff00ff tap">A</text>
-<text x="0" y="41" class="key c-ff00ff hold">⌃</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff00ff shifted">(</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ff00ff left">⌃</text>
+<text x="0" y="0" class="key c-ff00ff tap">⌃</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ff00ff shifted">(</text>
 </g>
 <g transform="translate(230, 322)" class="key c-00ffff keypos-36">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ffff"/>
-<text x="0" y="0" class="key c-00ffff tap">S</text>
-<text x="0" y="41" class="key c-00ffff hold">⌥</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ffff shifted">=</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ffff left">⌥</text>
+<text x="0" y="0" class="key c-00ffff tap">⌥</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ffff shifted">=</text>
 </g>
 <g transform="translate(322, 322)" class="key c-00ff00 keypos-37">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff00"/>
-<text x="0" y="0" class="key c-00ff00 tap">D</text>
-<text x="0" y="41" class="key c-00ff00 hold">⌘</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff00 shifted">⇧-</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff00 left">⌘</text>
+<text x="0" y="0" class="key c-00ff00 tap">⌘</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff00 shifted">⇧-</text>
 </g>
 <g transform="translate(414, 322)" class="key c-ffff00 keypos-38">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffff00"/>
-<text x="0" y="0" class="key c-ffff00 tap">F</text>
-<text x="0" y="41" class="key c-ffff00 hold">⇧</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffff00 shifted">)</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ffff00 left">⇧</text>
+<text x="0" y="0" class="key c-ffff00 tap">⇧</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffff00 shifted">)</text>
 </g>
-<g transform="translate(506, 322)" class="key c-99f5ff keypos-39">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">G</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">*</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Copy</text>
+<g transform="translate(506, 322)" class="key c-99f5ff dim keypos-39">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">G</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">*</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Copy</text>
 </g>
-<g transform="translate(1150, 322)" class="key c-99f5ff keypos-40">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">H</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">&quot;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Copy</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">.</text>
+<g transform="translate(1150, 322)" class="key c-99f5ff dim keypos-40">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">H</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">&quot;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Copy</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">.</text>
 </g>
 <g transform="translate(1242, 322)" class="key c-ffff00 keypos-41">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffff00"/>
-<text x="0" y="0" class="key c-ffff00 tap">J</text>
-<text x="0" y="41" class="key c-ffff00 hold">⇧</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffff00 shifted">⌫</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ffff00 left">←</text>
-<text x="36" y="-30" text-anchor="end" class="key c-ffff00 right">4</text>
+<text x="0" y="0" class="key c-ffff00 tap">⇧</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffff00 shifted">⌫</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ffff00 left">←</text>
+<text x="36" y="26" text-anchor="end" class="key c-ffff00 right">4</text>
 </g>
 <g transform="translate(1334, 322)" class="key c-00ff00 keypos-42">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff00"/>
-<text x="0" y="0" class="key c-00ff00 tap">K</text>
-<text x="0" y="41" class="key c-00ff00 hold">⌘</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff00 shifted">⇥</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff00 left">↑</text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ff00 right">5</text>
+<text x="0" y="0" class="key c-00ff00 tap">⌘</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff00 shifted">⇥</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ff00 left">↑</text>
+<text x="36" y="26" text-anchor="end" class="key c-00ff00 right">5</text>
 </g>
 <g transform="translate(1426, 322)" class="key c-00ffff keypos-43">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ffff"/>
-<text x="0" y="0" class="key c-00ffff tap">L</text>
-<text x="0" y="41" class="key c-00ffff hold">⌥</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ffff shifted">Space</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ffff left">↓</text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ffff right">6</text>
+<text x="0" y="0" class="key c-00ffff tap">⌥</text>
+<text x="0" y="41" class="key c-00ffff hold">Space</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ffff left">↓</text>
+<text x="36" y="26" text-anchor="end" class="key c-00ffff right">6</text>
 </g>
 <g transform="translate(1518, 368)" class="key c-ff00ff keypos-44">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff00ff"/>
-<text x="0" y="0" class="key c-ff00ff tap">;</text>
-<text x="0" y="41" class="key c-ff00ff hold">⌃</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff00ff shifted">⏎</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ff00ff left">→</text>
-<text x="36" y="-30" text-anchor="end" class="key c-ff00ff right">-</text>
+<text x="0" y="0" class="key c-ff00ff tap">⌃</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ff00ff shifted">⏎</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ff00ff left">→</text>
+<text x="36" y="26" text-anchor="end" class="key c-ff00ff right">-</text>
 </g>
 <g transform="translate(1610, 368)" class="key c-99f5ff keypos-45">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">&#x27;</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">End</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">⇧</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">+</text>
+<text x="0" y="41" class="key c-99f5ff hold">End</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">⇧</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">+</text>
 </g>
 <g transform="translate(46, 460)" class="key c-99f5ff keypos-46">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">`</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">~</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">⌘L</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff shifted">~</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">⌘L</text>
 </g>
-<g transform="translate(138, 460)" class="key c-99f5ff keypos-47">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">Z</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">⇧,</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Sel all</text>
+<g transform="translate(138, 460)" class="key c-99f5ff dim keypos-47">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">Z</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">⇧,</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Sel all</text>
 </g>
-<g transform="translate(230, 414)" class="key c-99f5ff keypos-48">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">X</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">|</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left"><tspan style="font-size: 88%">Sel line</tspan></text>
+<g transform="translate(230, 414)" class="key c-99f5ff dim keypos-48">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">X</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">|</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left"><tspan style="font-size: 88%">Sel line</tspan></text>
 </g>
-<g transform="translate(322, 414)" class="key c-99f5ff keypos-49">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">C</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">-</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left"><tspan style="font-size: 88%">Sel word</tspan></text>
+<g transform="translate(322, 414)" class="key c-99f5ff dim keypos-49">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">C</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">-</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left"><tspan style="font-size: 88%">Sel word</tspan></text>
 </g>
-<g transform="translate(414, 414)" class="key c-99f5ff keypos-50">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">V</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">⇧.</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Back</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">Find</text>
+<g transform="translate(414, 414)" class="key c-99f5ff dim keypos-50">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">V</text>
+<text x="0" y="41" class="key c-99f5ff dim hold">Find</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">⇧.</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Back</text>
 </g>
-<g transform="translate(506, 414)" class="key c-99f5ff keypos-51">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">B</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">%</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Paste</text>
+<g transform="translate(506, 414)" class="key c-99f5ff dim keypos-51">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">B</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">%</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Paste</text>
 </g>
 <g transform="translate(610, 512) rotate(30.0)" class="key c-00ff00 keypos-52">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff00"/>
 <text x="0" y="0" class="key c-00ff00 tap"><tspan style="font-size: 88%">Function</tspan></text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff00 shifted">\</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff00 shifted">\</text>
 </g>
 <g transform="translate(690, 575) rotate(45.0)" class="key c-00ffff keypos-53">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ffff"/>
-<text x="0" y="0" class="key c-00ffff tap">⌥</text>
-<text x="0" y="41" class="key c-00ffff hold">sticky</text>
+<text x="0" y="0" class="key c-00ffff tap">
+<tspan x="0" dy="-0.6em">⌥/</tspan><tspan x="0" dy="1.2em">sticky</tspan>
+</text>
 </g>
 <g transform="translate(753, 656) rotate(60.0)" class="key c-ff00ff keypos-54">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff00ff"/>
 <text x="0" y="0" class="key c-ff00ff tap">⌃</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff00ff shifted">*</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ff00ff shifted">*</text>
 </g>
 <g transform="translate(903, 656) rotate(-60.0)" class="key c-ff00ff keypos-55">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff00ff"/>
 <text x="0" y="0" class="key c-ff00ff tap">Emoji</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff00ff shifted"><tspan style="font-size: 88%">⇄ Symbol</tspan></text>
+<text x="0" y="41" class="key c-ff00ff hold"><tspan style="font-size: 88%">⇄ Symbol</tspan></text>
 </g>
 <g transform="translate(966, 575) rotate(-45.0)" class="key c-ffffff keypos-56">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
@@ -492,99 +483,99 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff00"/>
 <text x="0" y="0" class="key c-00ff00 tap">⏎</text>
 </g>
-<g transform="translate(1150, 414)" class="key c-99f5ff keypos-58">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">N</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">&#x27;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Paste</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">0</text>
+<g transform="translate(1150, 414)" class="key c-99f5ff dim keypos-58">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">N</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">&#x27;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Paste</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">0</text>
 </g>
-<g transform="translate(1242, 414)" class="key c-99f5ff keypos-59">
-<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
-<text x="0" y="0" class="key c-99f5ff tap">M</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">⌦</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Back</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">1</text>
+<g transform="translate(1242, 414)" class="key c-99f5ff dim keypos-59">
+<rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
+<text x="0" y="0" class="key c-99f5ff dim tap">M</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff dim shifted">⌦</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff dim left">Back</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff dim right">1</text>
 </g>
 <g transform="translate(1334, 414)" class="key c-99f5ff keypos-60">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">,</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">⇧⇥</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Undo</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">2</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff shifted">⇧⇥</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">Undo</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">2</text>
 </g>
 <g transform="translate(1426, 414)" class="key c-99f5ff keypos-61">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">.</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Redo</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">3</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">Redo</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">3</text>
 </g>
 <g transform="translate(1518, 460)" class="key c-99f5ff keypos-62">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">/</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Fwd</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">Fwd</text>
 </g>
 <g transform="translate(1610, 460)" class="key c-99f5ff keypos-63">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">]</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">⌘L</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">*</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">⌘L</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">*</text>
 </g>
 <g transform="translate(46, 552)" class="key c-6b1fce keypos-64">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-6b1fce"/>
 <text x="0" y="0" class="key c-6b1fce tap">Magic</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-6b1fce left">⌘K</text>
-<text x="36" y="-30" text-anchor="end" class="key c-6b1fce right">⇄ Lower</text>
+<text x="0" y="41" class="key c-6b1fce hold">⇄ Lower</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-6b1fce left">⌘K</text>
 </g>
 <g transform="translate(138, 552)" class="key c-ffff00 keypos-65">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffff00"/>
-<text x="0" y="0" class="key c-ffff00 tap">⇧</text>
-<text x="0" y="41" class="key c-ffff00 hold"><tspan style="font-size: 78%">Caps word</tspan></text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffff00 shifted">&amp;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ffff00 left">Desel</text>
-<text x="36" y="-30" text-anchor="end" class="key c-ffff00 right">Undo</text>
+<text x="0" y="0" class="key c-ffff00 tap">
+<tspan x="0" dy="-0.6em">⇧/Caps</tspan><tspan x="0" dy="1.2em">word</tspan>
+</text>
+<text x="0" y="41" class="key c-ffff00 hold">Undo</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffff00 shifted">&amp;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ffff00 left">Desel</text>
 </g>
 <g transform="translate(230, 506)" class="key c-ffffff keypos-66">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
 <text x="0" y="0" class="key c-ffffff tap">⇥</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffffff shifted">&#x27;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ffffff left"><tspan style="font-size: 88%">Ext line</tspan></text>
-<text x="36" y="-30" text-anchor="end" class="key c-ffffff right">Redo</text>
+<text x="0" y="41" class="key c-ffffff hold">Redo</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffffff shifted">&#x27;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ffffff left"><tspan style="font-size: 88%">Ext line</tspan></text>
 </g>
 <g transform="translate(322, 506)" class="key c-00ff68 keypos-67">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">←</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff68 shifted">&quot;</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff68 left"><tspan style="font-size: 88%">Ext word</tspan></text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ff68 right">Find ↑</text>
+<text x="0" y="41" class="key c-00ff68 hold">Find ↑</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">&quot;</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ff68 left"><tspan style="font-size: 88%">Ext word</tspan></text>
 </g>
 <g transform="translate(414, 506)" class="key c-00ff68 keypos-68">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">→</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff68 shifted">⇧=</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff68 left">Fwd</text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ff68 right">Find ↓</text>
+<text x="0" y="41" class="key c-00ff68 hold">Find ↓</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">⇧=</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ff68 left">Fwd</text>
 </g>
 <g transform="translate(516, 570) rotate(20.0)" class="key c-6b1fce keypos-69">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-6b1fce"/>
 <text x="0" y="0" class="key c-6b1fce tap">
-<tspan x="0" dy="-0.6em">⇧</tspan><tspan x="0" dy="1.2em">sticky</tspan>
+<tspan x="0" dy="-1.2em">⇧</tspan><tspan x="0" dy="1.2em">sticky/</tspan><tspan x="0" dy="1.2em">Cursor</tspan>
 </text>
-<text x="0" y="41" class="key c-6b1fce hold">Cursor</text>
-<text x="-36" y="22" text-anchor="start" class="key c-6b1fce shifted">/</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-6b1fce left"><tspan style="font-size: 88%">⇄ Cursor</tspan></text>
+<text x="-36" y="26" text-anchor="start" class="key c-6b1fce shifted">/</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-6b1fce left"><tspan style="font-size: 88%">⇄ Cursor</tspan></text>
 </g>
 <g transform="translate(606, 622) rotate(40.0)" class="key c-ffffff keypos-70">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
 <text x="0" y="0" class="key c-ffffff tap">Number</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ffffff shifted">:</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ffffff left"><tspan style="font-size: 88%">⇄ Cursor</tspan></text>
-<text x="36" y="-30" text-anchor="end" class="key c-ffffff right"><tspan style="font-size: 88%">⇄ Number</tspan></text>
+<text x="0" y="41" class="key c-ffffff hold"><tspan style="font-size: 88%">⇄ Number</tspan></text>
+<text x="-36" y="26" text-anchor="start" class="key c-ffffff shifted">:</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ffffff left"><tspan style="font-size: 88%">⇄ Cursor</tspan></text>
 </g>
 <g transform="translate(673, 702) rotate(60.0)" class="key c-6b1fce keypos-71">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-6b1fce"/>
 <text x="0" y="0" class="key c-6b1fce tap">Lang</text>
-<text x="-36" y="22" text-anchor="start" class="key c-6b1fce shifted">@</text>
+<text x="-36" y="26" text-anchor="start" class="key c-6b1fce shifted">@</text>
 </g>
 <g transform="translate(983, 702) rotate(-60.0)" class="key c-ff0000 keypos-72">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff0000"/>
@@ -596,42 +587,43 @@ text.right { fill: #a05a00; }</style>
 </g>
 <g transform="translate(1140, 570) rotate(-20.0)" class="key c-ffffff keypos-74">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
-<text x="0" y="0" class="key c-ffffff tap">Space</text>
-<text x="0" y="41" class="key c-ffffff hold">Symbol</text>
+<text x="0" y="0" class="key c-ffffff tap">
+<tspan x="0" dy="-0.6em">Space/</tspan><tspan x="0" dy="1.2em">Symbol</tspan>
+</text>
 </g>
 <g transform="translate(1242, 506)" class="key c-00ff68 keypos-75">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">↑</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff68 shifted">⇧</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff68 left">Find</text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ff68 right">(</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">⇧</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ff68 left">Find</text>
+<text x="36" y="26" text-anchor="end" class="key c-00ff68 right">(</text>
 </g>
 <g transform="translate(1334, 506)" class="key c-00ff68 keypos-76">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">↓</text>
-<text x="-36" y="22" text-anchor="start" class="key c-00ff68 shifted">⌘</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-00ff68 left">Find ↑</text>
-<text x="36" y="-30" text-anchor="end" class="key c-00ff68 right">[</text>
+<text x="-36" y="26" text-anchor="start" class="key c-00ff68 shifted">⌘</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-00ff68 left">Find ↑</text>
+<text x="36" y="26" text-anchor="end" class="key c-00ff68 right">[</text>
 </g>
 <g transform="translate(1426, 506)" class="key c-99f5ff keypos-77">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">\</text>
-<text x="-36" y="22" text-anchor="start" class="key c-99f5ff shifted">⌥</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-99f5ff left">Find ↓</text>
-<text x="36" y="-30" text-anchor="end" class="key c-99f5ff right">]</text>
+<text x="-36" y="26" text-anchor="start" class="key c-99f5ff shifted">⌥</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-99f5ff left">Find ↓</text>
+<text x="36" y="26" text-anchor="end" class="key c-99f5ff right">]</text>
 </g>
 <g transform="translate(1518, 552)" class="key c-ff80bf keypos-78">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff80bf"/>
 <text x="0" y="0" class="key c-ff80bf tap">Back</text>
-<text x="-36" y="22" text-anchor="start" class="key c-ff80bf shifted">⌃</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ff80bf left">⌘H</text>
-<text x="36" y="-30" text-anchor="end" class="key c-ff80bf right">)</text>
+<text x="-36" y="26" text-anchor="start" class="key c-ff80bf shifted">⌃</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ff80bf left">⌘H</text>
+<text x="36" y="26" text-anchor="end" class="key c-ff80bf right">)</text>
 </g>
 <g transform="translate(1610, 552)" class="key c-ff80bf keypos-79">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ff80bf"/>
 <text x="0" y="0" class="key c-ff80bf tap">Forward</text>
-<text x="-36" y="-30" text-anchor="start" class="key c-ff80bf left">⌘K</text>
-<text x="36" y="-30" text-anchor="end" class="key c-ff80bf right">@</text>
+<text x="0" y="-30" text-anchor="middle" class="key c-ff80bf left">⌘K</text>
+<text x="36" y="26" text-anchor="end" class="key c-ff80bf right">@</text>
 </g>
 </g>
 </g>
