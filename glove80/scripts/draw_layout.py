@@ -258,11 +258,6 @@ def build_combined(layout, title, slots, colors):
             if text and text not in seen:
                 spec["s" if slot == "shifted" else slot] = text
                 seen.add(text)
-        # a long word in a bottom corner runs off the key: it moves to the bottom
-        # middle, which fits next to a one-character legend in the other corner
-        for slot, other in (("right", "s"), ("s", "right")):
-            if "h" not in spec and len(spec.get(slot, "")) > 2 and len(spec.get(other, "")) <= 2:
-                spec["h"] = spec.pop(slot)
         spec = with_color(spec, base_rgb[i])
         if extra:
             spec = dict(spec) if isinstance(spec, dict) else {"t": spec}
@@ -279,7 +274,6 @@ def combined_style(slots):
         "text.left, text.right, text.shifted { font-size: 11px; font-weight: 600; }",
         "text.tap { font-size: 16px; }",
         "text.tap.dim { fill: #9aa3ab; font-size: 13px; }",
-        "text.hold { font-size: 11px; font-weight: 600; fill: #3d4852; }",
     ]
     for slot, (_, color) in slots.items():
         if color:
@@ -293,7 +287,7 @@ def move_corners(svg, key_w):
         slot = m.group(4)
         sx, sy, anchor = CORNERS[slot]
         y = -half + 10 if sy < 0 else half - 14
-        return f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" text-anchor="{anchor}" class="key {m.group(3)}{slot}'
+        return f'<text x="{sx * (half - 4):.0f}" y="{y:.0f}" style="text-anchor: {anchor}" class="key {m.group(3)}{slot}'
     return re.sub(
         r'<text x="(-?[\d.]+)" y="(-?[\d.]+)" class="key ([^"]*?)(left|right|shifted)', fix, svg
     )
