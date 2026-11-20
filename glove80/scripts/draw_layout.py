@@ -14,6 +14,7 @@ Usage:
 Needs the `keymap` CLI: `uv tool install keymap-drawer`.
 """
 
+import html
 import json
 import re
 import subprocess
@@ -287,7 +288,8 @@ def move_corners(svg, key_w):
     def fix(m):
         classes, slot, content = m.group(3), m.group(4), m.group(5)
         sx, sy, anchor = CORNERS[slot]
-        text = re.sub(r"<[^>]+>", "", content)
+        # the SVG escapes " ' < > & as entities: count the real characters
+        text = html.unescape(re.sub(r"<[^>]+>", "", content))
         # symbols and digits are one character: draw them big and bold so they
         # are seen; words keep the small size so they fit in the corner
         size = 11 if len(text) > 2 else 17

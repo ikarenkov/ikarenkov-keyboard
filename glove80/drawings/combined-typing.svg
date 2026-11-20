@@ -377,7 +377,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(1150, 322)" class="key c-99f5ff dim keypos-40">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">H</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim shifted">&quot;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&quot;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Copy</text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim right">.</text>
 </g>
@@ -425,7 +425,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(138, 460)" class="key c-99f5ff dim keypos-47">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">Z</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim shifted">&lt;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&lt;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Sel all</text>
 </g>
 <g transform="translate(230, 414)" class="key c-99f5ff dim keypos-48">
@@ -443,7 +443,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(414, 414)" class="key c-99f5ff dim keypos-50">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">V</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim shifted">&gt;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&gt;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Back</text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim right">Find</text>
 </g>
@@ -485,7 +485,7 @@ text.right { fill: #a05a00; }</style>
 <g transform="translate(1150, 414)" class="key c-99f5ff dim keypos-58">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">N</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim shifted">&#x27;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&#x27;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Paste</text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim right">0</text>
 </g>
@@ -531,21 +531,21 @@ text.right { fill: #a05a00; }</style>
 <text x="0" y="0" class="key c-ffff00 tap">
 <tspan x="0" dy="-0.3em">⇧/Caps</tspan><tspan x="0" dy="1.2em">word</tspan>
 </text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffff00 shifted">&amp;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-ffff00 shifted">&amp;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffff00 left">Desel</text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffff00 right">Undo</text>
 </g>
 <g transform="translate(230, 506)" class="key c-ffffff keypos-66">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-ffffff"/>
 <text x="0" y="0" class="key c-ffffff tap">⇥</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffffff shifted">&#x27;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-ffffff shifted">&#x27;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffffff left"><tspan style="font-size: 88%">Ext line</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-ffffff right">Redo</text>
 </g>
 <g transform="translate(322, 506)" class="key c-00ff68 keypos-67">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-00ff68"/>
 <text x="0" y="0" class="key c-00ff68 tap">←</text>
-<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-00ff68 shifted">&quot;</text>
+<text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-00ff68 shifted">&quot;</text>
 <text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-00ff68 left"><tspan style="font-size: 88%">Ext word</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-00ff68 right">Find ↑</text>
 </g>
