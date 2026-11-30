@@ -12,4 +12,4 @@ launchctl bootout system/local.kanata 2>/dev/null || true
 launchctl bootstrap system /Library/LaunchDaemons/local.kanata.plist
 
 echo "kanata запущена. Лог: /Library/Logs/Kanata/kanata.log"
-echo "Добавь /opt/homebrew/bin/kanata в System Settings → Privacy & Security → Input Monitoring"
+echo "Добавь /usr/local/bin/kanata в System Settings → Privacy & Security: Input Monitoring и Device Control and Data Access"

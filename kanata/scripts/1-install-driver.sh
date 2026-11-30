@@ -4,8 +4,8 @@
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Запусти через sudo"; exit 1; }
 
-# kanata 1.12 требует драйвер 6.2.0. При обновлении kanata сверить с её release notes.
-DRIVER_VERSION="6.2.0"
+# kanata 1.13 работает с драйвером 8.x (протокол 7), 6.x не подходит. 8.5.0 стоит и проверен на этом Маке.
+DRIVER_VERSION="8.5.0"
 KANATA_DIR="${0:A:h:h}"
 TMP="$(mktemp -d)"
 PKG="$TMP/Karabiner-DriverKit-VirtualHIDDevice-$DRIVER_VERSION.pkg"

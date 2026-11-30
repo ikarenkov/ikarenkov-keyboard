@@ -6,7 +6,7 @@
   <string>local.kanata</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/opt/homebrew/bin/kanata</string>
+    <string>/usr/local/bin/kanata</string>
     <string>--no-wait</string>
     <!-- TCP только на localhost: ikmac kbd ставит на паузу и читает слой без sudo -->
     <string>--port</string>

@@ -30,10 +30,10 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 
 # Установка на новый мак
 
-1. `zsh kanata/scripts/0-install-kanata.sh` — kanata из Homebrew и симлинк конфига.
-2. `sudo zsh kanata/scripts/1-install-driver.sh` — драйвер Karabiner-DriverKit-VirtualHIDDevice 6.2.0 (этой версии требует kanata 1.12) и его демон. Разрешить драйвер: System Settings → General → Login Items & Extensions → Driver Extensions.
+1. `zsh kanata/scripts/0-install-kanata.sh` — kanata 1.13-prerelease с GitHub в `/usr/local/bin` (в Homebrew пока 1.12, она не работает с драйвером 8.x) и симлинк конфига.
+2. `sudo zsh kanata/scripts/1-install-driver.sh` — драйвер Karabiner-DriverKit-VirtualHIDDevice 8.5.0 и его демон. kanata 1.12 и драйвер 6.x — старый протокол, с 8.x несовместимы: обновлять только вместе. Разрешить драйвер: System Settings → General → Login Items & Extensions → Driver Extensions.
 3. Пробный запуск: `sudo kanata -c ~/.config/kanata/kanata.kbd`. Терминалу нужны два доступа в Privacy & Security: **Input Monitoring** и **Device Control and Data Access** (в старых macOS — Accessibility). Выход — Ctrl+C или физические `lctl+spc+esc`. Окно Keyboard Setup Assistant про pqrs-устройство закрыть кнопкой Quit.
-4. `sudo zsh kanata/scripts/3-enable-autostart.sh` — kanata в launchd. Те же два доступа выдать `/opt/homebrew/bin/kanata`. После `brew upgrade` macOS может держать старый путь: тогда удалить запись и добавить заново.
+4. `sudo zsh kanata/scripts/3-enable-autostart.sh` — kanata в launchd. Те же два доступа выдать `/usr/local/bin/kanata` (в окне выбора файла — Cmd+Shift+G). После замены бинарника macOS может держать старую запись: тогда удалить её и добавить заново.
 
 # Работа
 
@@ -45,7 +45,7 @@ A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги 
 
 # Karabiner-Elements
 
-Не запускать одновременно с kanata: он захватывает клавиатуру и может вернуть свой драйвер 5.0.0 вместо 6.2.0. Деинсталлятор Karabiner удаляет и общий драйвер, после него снова пройти шаг 2.
+Не ставить: он захватывает клавиатуру и при установке подменяет драйвер своей версией. Если поставился — удалить без драйвера: `sudo bash "/Library/Application Support/org.pqrs/Karabiner-Elements/uninstall_core.sh"`. Его штатный деинсталлятор (меню приложения) удаляет и общий драйвер, после него снова пройти шаг 2.
 
 # Картинки раскладки
 
