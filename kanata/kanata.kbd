@@ -26,9 +26,9 @@
 
 (defsrc
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
-  1    2    3    4    5    6
+  1    2    3    4    5    6    bspc
   tab  q    w    e    r    t    y    u    i    o    p
-  a    s    d    f    g    h    j    k    l    ;    '
+  caps a    s    d    f    g    h    j    k    l    ;    '
   lsft z    x    c    v    b    n    m    ,    .    /    rsft
   lmet spc  rmet fn
 )
@@ -79,7 +79,13 @@
 ;; Home/End на маке — Cmd+←/→. Выделение слова и строки, как mod-morph в ZMK:
 ;; без Shift — вправо, с Shift (F, ' или Shift) — влево.
 (defalias
-  sall M-a
+  ;; extend_word: Opt+Shift+→ / с Shift: Opt+Shift+←
+  ewrd (fork A-S-right A-S-left (lsft rsft))
+  ;; extend_line: Shift+↓ Shift+End / с Shift: Shift+↑ Shift+Home
+  elin (fork
+    (macro S-down M-S-right)
+    (macro S-up M-S-left)
+    (lsft rsft))
   ;; select_word: Opt+→ Opt+← Opt+Shift+→ / с Shift: Opt+← Opt+→ Opt+Shift+←
   swrd (fork
     (macro A-right A-left A-S-right)
@@ -104,9 +110,9 @@
 ;; Правый Cmd — Backspace (под большим пальцем, как на Glove80). Cmd справа — K (HRM).
 (deflayer base
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
-  _    _    _    _    _    _
+  _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _
-  @a   @s   @d   @f   _    _    @j   @k   @l   @;   _
+  esc  @a   @s   @d   @f   _    _    @j   @k   @l   @;   _
   @sft _    _    _    _    _    _    _    _    _    _    @rsf
   @cur _    bspc @fn
 )
@@ -116,35 +122,40 @@
 ;; ставят встроенную клавиатуру на паузу без sudo и без перезапуска kanata.
 (deflayer off
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
-  _    _    _    _    _    _
+  _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _
-  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    @fn
 )
 
-;; fn зажат: верхний ряд — медиа-клавиши. Сам fn тоже уходит в систему,
-;; поэтому fn+E (эмодзи), fn+Delete, fn+стрелки и Globe работают как раньше.
+;; fn зажат: верхний ряд — медиа-клавиши. fn+Delete и fn+правый Cmd (Backspace
+;; под большим пальцем) — Forward Delete, удаляет символ справа от курсора.
+;; Сам fn тоже уходит в систему, поэтому fn+E (эмодзи), fn+стрелки и Globe
+;; работают как раньше.
 (deflayer fnrow
   brdn brup mctl sls  dtn  dnd  prev pp   next mute vold volu
-  _    _    _    _    _    _
-  _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    del
   _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _
-  _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    del  _
 )
 
-;;  1 Home  2 PgDn  3 PgUp  4 End  5/6 вставить без форматирования
+;;  1 Home  2 PgDn  3 PgUp  4 End  5 история буфера обмена (Cmd+Shift+V)
 ;;  Tab — Cmd+Tab (переключатель приложений)
-;;  Q W E R — ← ↓ ↑ →      T/Y вырезать      U Home  I PgUp  O PgDn  P End
-;;  A S D F — Ctrl Opt Cmd Shift   G/H копировать   J K L ; — ← ↑ ↓ →   ' sticky Shift
-;;  Z всё  X строка  C слово  V/M назад  B/N вставить  , undo  . redo  / вперёд
+;;  Q W E R — ← ↓ ↑ →      T вырезать      U Home  I PgUp  O PgDn  P End
+;;  Caps — Esc   A S D F — Ctrl Opt Cmd Shift   G копировать   J K L ; — ← ↑ ↓ →   ' sticky Shift
+;;  Z X C V — Cmd+Z X C V, как с зажатым Cmd   B вставить  M назад  , undo  . redo  / вперёд
+;;  Правая внутренняя колонка, как на Glove80: 6 расширить строку, Y строка, H слово,
+;;  N расширить слово (всё с Shift — влево)
 (deflayer cursor
   f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
-  M-left  pgdn    pgup    M-right M-S-v   M-S-v
-  @ctab   left    down    up      right   M-x     M-x     M-left  pgup    pgdn    M-right
-  lctl    lalt    lmet    lsft    M-c     M-c     left    up      down    right   @sft
-  @sft    @sall   @slin   @swrd   M-[     M-v     M-v     M-[     M-z     M-S-z   M-]     @rsf
+  M-left  pgdn    pgup    M-right M-S-v   @elin   del
+  @ctab   left    down    up      right   M-x     @slin   M-left  pgup    pgdn    M-right
+  esc     lctl    lalt    lmet    lsft    M-c     @swrd   left    up      down    right   @sft
+  @sft    M-z     M-x     M-c     M-v     M-v     @ewrd   M-[     M-z     M-S-z   M-]     @rsf
   ;; левый Cmd + пробел остаётся Cmd+Space (Spotlight)
-  _       M-spc   bspc    @fn
+  ;; правый Cmd и Delete — Forward Delete (символ справа), с S (Opt) — слово справа
+  _       M-spc   del     @fn
 )

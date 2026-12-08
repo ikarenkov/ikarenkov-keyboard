@@ -72,7 +72,7 @@ SHIFTED = {
 }
 # Aliases from config/custom-defined-behaviors.dtsi
 ALIASES = {
-    "_COPY": "Copy", "_CUT": "Cut", "_PASTE": "Paste", "_PASTE_PLAIN": "Paste plain",
+    "_COPY": "Copy", "_CUT": "Cut", "_PASTE": "Paste", "_CLIP_HISTORY": "Clips",
     "_UNDO": "Undo", "_REDO": "Redo", "_FIND": "Find", "_FIND_NEXT": "Find next",
     "_FIND_PREV": "Find prev", "_HOME": "Home", "_END": "End", "_BACKWARD": "Back",
     "_FORWARD": "Forward", "_AMPS": "&", "_AT": "@", "_BSLH": "\\", "_CARET": "^",
@@ -211,7 +211,7 @@ MOD_GLYPHS = {"⌃", "⌥", "⌘", "⇧"}
 SHORT = {
     "Select word": "Sel word", "Select line": "Sel line", "Select all": "Sel all",
     "Select none": "Desel", "Extend word": "Ext word", "Extend line": "Ext line",
-    "Paste plain": "Paste ⁺", "Find next": "Find ↓", "Find prev": "Find ↑",
+    "Find next": "Find ↓", "Find prev": "Find ↑",
     "Forward": "Fwd", "⇧ sticky": "⇧ stk", "Word ←": "W ←", "Word →": "W →",
     "Sel word ←": "Sel W ←",
 }

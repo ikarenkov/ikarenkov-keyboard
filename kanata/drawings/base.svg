@@ -257,9 +257,9 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-99f5ff"/>
 <text x="0" y="0" class="key c-99f5ff tap">\</text>
 </g>
-<g transform="translate(49, 140)" class="key keypos-28">
-<rect rx="6" ry="6" x="-47" y="-26" width="94" height="52" class="key"/>
-<text x="0" y="0" class="key tap">⇪</text>
+<g transform="translate(49, 140)" class="key c-ff0000 keypos-28">
+<rect rx="6" ry="6" x="-47" y="-26" width="94" height="52" class="key c-ff0000"/>
+<text x="0" y="0" class="key c-ff0000 tap">Esc</text>
 </g>
 <g transform="translate(126, 140)" class="key c-ff00ff keypos-29">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ff00ff"/>

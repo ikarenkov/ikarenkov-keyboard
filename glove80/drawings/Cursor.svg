@@ -202,14 +202,12 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 </g>
 <g transform="translate(308, 84)" class="key c-ffd900 keypos-15">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">
-<tspan x="0" dy="-0.6em">Paste</tspan><tspan x="0" dy="1.2em">plain</tspan>
-</text>
+<text x="0" y="0" class="key c-ffd900 tap">Clips</text>
 </g>
-<g transform="translate(700, 84)" class="key c-ffd900 keypos-16">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">
-<tspan x="0" dy="-0.6em">Paste</tspan><tspan x="0" dy="1.2em">plain</tspan>
+<g transform="translate(700, 84)" class="key c-6b1fce keypos-16">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-6b1fce"/>
+<text x="0" y="0" class="key c-6b1fce tap">
+<tspan x="0" dy="-0.6em">Extend</tspan><tspan x="0" dy="1.2em">line</tspan>
 </text>
 </g>
 <g transform="translate(756, 84)" class="key keypos-17">
@@ -250,9 +248,11 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
 <text x="0" y="0" class="key c-ffd900 tap">Cut</text>
 </g>
-<g transform="translate(700, 140)" class="key c-ffd900 keypos-28">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">Cut</text>
+<g transform="translate(700, 140)" class="key c-7a00ff keypos-28">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-7a00ff"/>
+<text x="0" y="0" class="key c-7a00ff tap">
+<tspan x="0" dy="-0.6em">Select</tspan><tspan x="0" dy="1.2em">line</tspan>
+</text>
 </g>
 <g transform="translate(756, 140)" class="key c-7dffbe keypos-29">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-7dffbe"/>
@@ -297,9 +297,11 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
 <text x="0" y="0" class="key c-ffd900 tap">Copy</text>
 </g>
-<g transform="translate(700, 196)" class="key c-ffd900 keypos-40">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">Copy</text>
+<g transform="translate(700, 196)" class="key c-7a00ff keypos-40">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-7a00ff"/>
+<text x="0" y="0" class="key c-7a00ff tap">
+<tspan x="0" dy="-0.6em">Select</tspan><tspan x="0" dy="1.2em">word</tspan>
+</text>
 </g>
 <g transform="translate(756, 196)" class="key c-00ff68 keypos-41">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-00ff68"/>
@@ -373,9 +375,11 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans c-00ff00"/>
 <text x="0" y="0" class="key trans c-00ff00 tap">▽</text>
 </g>
-<g transform="translate(700, 252)" class="key c-ffd900 keypos-58">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffd900"/>
-<text x="0" y="0" class="key c-ffd900 tap">Paste</text>
+<g transform="translate(700, 252)" class="key c-6b1fce keypos-58">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-6b1fce"/>
+<text x="0" y="0" class="key c-6b1fce tap">
+<tspan x="0" dy="-0.6em">Extend</tspan><tspan x="0" dy="1.2em">word</tspan>
+</text>
 </g>
 <g transform="translate(756, 252)" class="key c-ff80bf keypos-59">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ff80bf"/>

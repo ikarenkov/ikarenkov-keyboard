@@ -230,12 +230,12 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">5</text>
 <text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-008080 shifted">.</text>
-<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-008080 left">Paste ⁺</text>
+<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-008080 left">Clips</text>
 </g>
 <g transform="translate(1150, 138)" class="key c-008080 keypos-16">
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-008080"/>
 <text x="0" y="0" class="key c-008080 tap">6</text>
-<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-008080 left">Paste ⁺</text>
+<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-008080 left"><tspan style="font-size: 88%">Ext line</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-008080 right">=</text>
 </g>
 <g transform="translate(1242, 138)" class="key c-008080 keypos-17">
@@ -306,7 +306,7 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">Y</text>
 <text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">`</text>
-<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Cut</text>
+<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left"><tspan style="font-size: 88%">Sel line</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim right">,</text>
 </g>
 <g transform="translate(1242, 230)" class="key c-99f5ff dim keypos-29">
@@ -378,7 +378,7 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">H</text>
 <text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&quot;</text>
-<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Copy</text>
+<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left"><tspan style="font-size: 88%">Sel word</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim right">.</text>
 </g>
 <g transform="translate(1242, 322)" class="key c-ffff00 keypos-41">
@@ -486,7 +486,7 @@ text.right { fill: #a05a00; }</style>
 <rect rx="6" ry="6" x="-43" y="-43" width="86" height="86" class="key c-99f5ff dim"/>
 <text x="0" y="0" class="key c-99f5ff dim tap">N</text>
 <text x="-36" y="28" style="text-anchor: start; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim shifted">&#x27;</text>
-<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left">Paste</text>
+<text x="0" y="-30" style="text-anchor: middle; dominant-baseline: middle; font-size: 11px; font-weight: 600" class="key c-99f5ff dim left"><tspan style="font-size: 88%">Ext word</tspan></text>
 <text x="36" y="28" style="text-anchor: end; dominant-baseline: middle; font-size: 17px; font-weight: 700" class="key c-99f5ff dim right">0</text>
 </g>
 <g transform="translate(1242, 414)" class="key c-99f5ff dim keypos-59">

@@ -82,6 +82,10 @@
 #define _CUT        _C(X)
 #define _COPY       _C(C)
 #define _PASTE      _C(V)
+// История буфера обмена: на маке Cmd+Shift+V открывает её.
+// Вставка без форматирования сознательно не вынесена: в приложениях Apple она
+// Cmd+Option+Shift+V, в вебе Cmd+Shift+V, и одной клавишей это не покрыть.
+#define _CLIP_HISTORY _C(LS(V))
 #define _FIND       _C(F)
 #define _FIND_NEXT  _C(G)
 #define _FIND_PREV  _C(LS(G))

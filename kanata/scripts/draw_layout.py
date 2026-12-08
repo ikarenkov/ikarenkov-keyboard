@@ -49,11 +49,11 @@ MODS = {"M": "⌘", "A": "⌥", "C": "⌃", "S": "⇧"}
 MOD_KEYS = {"lmet": "⌘", "rmet": "⌘", "lalt": "⌥", "ralt": "⌥", "lctl": "⌃",
             "rctl": "⌃", "lsft": "⇧", "rsft": "⇧"}
 KEYS = {name: label for row in ROWS for name, label, _ in row}
-KEYS.update({"pgup": "PgUp", "pgdn": "PgDn", "spc": "Space", "bspc": "⌫"})
+KEYS.update({"pgup": "PgUp", "pgdn": "PgDn", "spc": "Space", "bspc": "⌫", "del": "⌦", "esc": "Esc"})
 # Chords that have a name on the Mac
 NAMED = {
     "M-left": "Home", "M-right": "End", "M-x": "Cut", "M-c": "Copy", "M-v": "Paste",
-    "M-S-v": "Paste plain", "M-a": "Select all", "M-z": "Undo", "M-S-z": "Redo",
+    "M-S-v": "Clips", "M-a": "Select all", "M-z": "Undo", "M-S-z": "Redo",
     "M-[": "Back", "M-]": "Forward", "M-spc": "⌘Space",
 }
 # Aliases that are not home row mods
@@ -64,7 +64,8 @@ ALIASES = {
     "osft": {"t": "⇧", "h": "sticky"},
     "swrd": "Select word",
     "slin": "Select line",
-    "sall": "Select all",
+    "elin": "Extend line",
+    "ewrd": "Extend word",
     "ctab": "⌘⇥",
 }
 
@@ -170,7 +171,10 @@ def main():
         keys = []
         for name, label, _ in positions:
             tok = mapping.get(name)
-            if tok is None or tok == "_":
+            if tok == "XX":
+                # no-op key: empty, not the raw token
+                keys.append("")
+            elif tok is None or tok == "_":
                 keys.append(label if layer == layers[0][0] else {"t": label, "type": "trans"})
             elif tok.startswith("@"):
                 alias = tok[1:]
