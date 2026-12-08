@@ -1,6 +1,7 @@
 # Инструкции для Claude по этому проекту
 
-Репозиторий про клавиатуры, две независимые части:
+Репозиторий про клавиатуры, три части. Репозиторий готовится к публикации на GitHub, README и лицензии на английском
+(MIT для своего, чужое — в `macos-layout/LICENSE` и `glove80/LICENSE-sunaku`):
 
 - **`glove80/`** — MoErgo Glove80 (ZMK). Всё, что ниже в этом файле, — про неё. **Все пути
   и команды ниже — относительно `glove80/`, запускать оттуда** (`cd glove80`).
@@ -8,6 +9,10 @@
   с Glove80. Установка и работа — [kanata/README.md](kanata/README.md). Конфиг проверять
   `kanata --check -c kanata/kanata.kbd`; команды с `sudo` запускает пользователь.
   Меняешь HRM или Cursor на Glove80 — спроси, переносить ли правку в `kanata/kanata.kbd`.
+- **`macos-layout/`** — macOS-раскладка «Universal ikarenkov» (копия Universal Layout 1.8
+  от tonsky с правками). Символьные алиасы в `glove80/config/custom-device-tree.dtsi` рассчитаны
+  на неё. Установленная копия — `~/Library/Keyboard Layouts`; правишь раскладку — обнови обе
+  и таблицу изменений в [macos-layout/README.md](macos-layout/README.md).
 - **Картинки раскладок** (`glove80/drawings/`, `kanata/drawings/`) генерируются скриптами,
   руками не правятся — скилл `draw-layout`.
 

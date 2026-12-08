@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>me.tonsky.keyboardlayout.universal</string>
+	<key>CFBundleName</key>
+	<string>Universal ikarenkov</string>
+	<key>CFBundleVersion</key>
+	<string>1.8</string>
+	<key>KLInfo_English - Universal</key>
+	<dict>
+		<key>TICapsLockLanguageSwitchCapable</key>
+		<true/>
+		<key>TISIconIsTemplate</key>
+		<true/>
+		<key>TISInputSourceID</key>
+		<string>me.tonsky.keyboardlayout.universal.english-universal</string>
+		<key>TISIntendedLanguage</key>
+		<string>en</string>
+	</dict>
+	<key>KLInfo_Russian - Universal</key>
+	<dict>
+		<key>TICapsLockLanguageSwitchCapable</key>
+		<true/>
+		<key>TISIconIsTemplate</key>
+		<false/>
+		<key>TISInputSourceID</key>
+		<string>me.tonsky.keyboardlayout.universal.russian-universal</string>
+		<key>TISIntendedLanguage</key>
+		<string>ru</string>
+	</dict>
+	<key>KLInfo_Ukrainian - Universal</key>
+	<dict>
+		<key>TICapsLockLanguageSwitchCapable</key>
+		<true/>
+		<key>TISIconIsTemplate</key>
+		<false/>
+		<key>TISInputSourceID</key>
+		<string>me.tonsky.keyboardlayout.universal.ukrainian-universal</string>
+		<key>TISIntendedLanguage</key>
+		<string>uk</string>
+	</dict>
+</dict>
+</plist>

@@ -1,52 +1,61 @@
-# kanata — раскладка Glove80 на встроенной клавиатуре MacBook
+# kanata — Glove80 layout on the MacBook built-in keyboard
 
-[kanata](https://github.com/jtroo/kanata) повторяет на встроенной клавиатуре («Apple Internal Keyboard / Trackpad») home row mods и слой Cursor с Glove80 (`../glove80`). Glove80 kanata не трогает.
+[kanata](https://github.com/jtroo/kanata) repeats the Glove80 home row mods and Cursor layer (`../glove80`) on the built-in keyboard ("Apple Internal Keyboard / Trackpad"). kanata does not touch the Glove80.
 
-- `kanata.kbd` — конфиг, на него смотрит симлинк `~/.config/kanata/kanata.kbd`.
-- `launchd/` — автозапуск: демон драйвера и сама kanata. Путь к конфигу в `local.kanata.plist` прописан через `/Users/ikarenkov`: на маке с другим пользователем поправить.
-- `scripts/` — установка по шагам.
+Symbols come from the "Universal ikarenkov" macOS layout: [`../macos-layout`](../macos-layout/README.md).
 
-# Раскладка
+- `kanata.kbd` — the config, the symlink `~/.config/kanata/kanata.kbd` points to it.
+- `launchd/` — autostart: the driver daemon and kanata itself. The config path in `local.kanata.plist` is written with `/Users/ikarenkov`: fix it on a Mac with another user name.
+- `scripts/` — step-by-step install.
+
+# Layout
 
 ## Home row mods
 
-A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, тайминги и защита от ложных срабатываний как на Glove80. Подробности в шапке `kanata.kbd`.
+A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, with the same timings and misfire protection as on the Glove80. Details are in the header of `kanata.kbd`.
 
 ## Shift
 
-- Оба Shift: тап — sticky Shift на 1 секунду до следующей клавиши, удержание — обычный Shift.
-- Правый Cmd — Backspace, под большим пальцем, как на Glove80. Cmd справа — K (HRM).
+- Both Shifts: tap — sticky Shift for 1 second until the next key, hold — regular Shift.
+- Right Cmd is Backspace, under the thumb, as on the Glove80. Cmd on the right is K (HRM).
+- fn + right Cmd and fn + Delete are Forward Delete: they delete the character to the right of the cursor.
+
+## Caps Lock
+
+Caps Lock is Esc, both in the base layer and in Cursor. Caps Lock itself is fn+Caps.
 
 ## Cursor layer
 
-Пока держишь левый Cmd. Левый Cmd + пробел остаётся Cmd+Space, левый Cmd + Tab — переключатель приложений: Cmd держится, пока не отпустишь левый Cmd.
+Active while left Cmd is held. Right Cmd and Delete delete to the right (Forward Delete), with S (Opt) — the word to the right. Left Cmd + Space stays Cmd+Space, left Cmd + Tab is the app switcher: Cmd stays held until left Cmd is released.
 
-| Ряд | Клавиши |
+Selecting a line or a word and extending the selection is the right inner column (6, Y, H, N), as on the Glove80. With Shift they select to the left.
+
+| Row | Keys |
 |---|---|
-| Цифры | 1 Home, 2 PgDn, 3 PgUp, 4 End, 5 и 6 вставить без форматирования |
-| Верхний | Tab Cmd+Tab, Q W E R ← ↓ ↑ →, T и Y вырезать, U Home, I PgUp, O PgDn, P End |
-| Средний | A S D F Ctrl Opt Cmd Shift, G и H копировать, J K L ; ← ↑ ↓ →, `'` sticky Shift |
-| Нижний | Z выделить всё, X строка, C слово (с Shift — влево), V и M назад, B и N вставить, `,` undo, `.` redo, `/` вперёд |
+| Numbers | 1 Home, 2 PgDn, 3 PgUp, 4 End, 5 clipboard history (Cmd+Shift+V), 6 extend line |
+| Top | Tab Cmd+Tab, Q W E R ← ↓ ↑ →, T cut, Y select line, U Home, I PgUp, O PgDn, P End |
+| Home | Caps Esc, A S D F Ctrl Opt Cmd Shift, G copy, H select word, J K L ; ← ↑ ↓ →, `'` sticky Shift |
+| Bottom | Z X C V — Cmd+Z, Cmd+X, Cmd+C, Cmd+V (as with Cmd held: Cursor is held by left Cmd), B paste, N extend word, M back, `,` undo, `.` redo, `/` forward |
 
-# Установка на новый мак
+# Install on a new Mac
 
-1. `zsh kanata/scripts/0-install-kanata.sh` — kanata 1.13-prerelease с GitHub в `/usr/local/bin` (в Homebrew пока 1.12, она не работает с драйвером 8.x) и симлинк конфига.
-2. `sudo zsh kanata/scripts/1-install-driver.sh` — драйвер Karabiner-DriverKit-VirtualHIDDevice 8.5.0 и его демон. kanata 1.12 и драйвер 6.x — старый протокол, с 8.x несовместимы: обновлять только вместе. Разрешить драйвер: System Settings → General → Login Items & Extensions → Driver Extensions.
-3. Пробный запуск: `sudo kanata -c ~/.config/kanata/kanata.kbd`. Терминалу нужны два доступа в Privacy & Security: **Input Monitoring** и **Device Control and Data Access** (в старых macOS — Accessibility). Выход — Ctrl+C или физические `lctl+spc+esc`. Окно Keyboard Setup Assistant про pqrs-устройство закрыть кнопкой Quit.
-4. `sudo zsh kanata/scripts/3-enable-autostart.sh` — kanata в launchd. Те же два доступа выдать `/usr/local/bin/kanata` (в окне выбора файла — Cmd+Shift+G). После замены бинарника macOS может держать старую запись: тогда удалить её и добавить заново.
+1. `zsh kanata/scripts/0-install-kanata.sh` — kanata 1.13-prerelease from GitHub into `/usr/local/bin` (Homebrew still has 1.12, which does not work with the 8.x driver) and the config symlink.
+2. `sudo zsh kanata/scripts/1-install-driver.sh` — the Karabiner-DriverKit-VirtualHIDDevice 8.5.0 driver and its daemon. kanata 1.12 and driver 6.x use the old protocol and are incompatible with 8.x: update them only together. Allow the driver: System Settings → General → Login Items & Extensions → Driver Extensions.
+3. Trial run: `sudo kanata -c ~/.config/kanata/kanata.kbd`. The terminal needs two permissions in Privacy & Security: **Input Monitoring** and **Device Control and Data Access** (Accessibility in older macOS). Exit with Ctrl+C or the physical `lctl+spc+esc`. Close the Keyboard Setup Assistant window about the pqrs device with Quit.
+4. `sudo zsh kanata/scripts/3-enable-autostart.sh` — kanata in launchd. Grant the same two permissions to `/usr/local/bin/kanata` (Cmd+Shift+G in the file picker). After replacing the binary macOS may keep the old entry: remove it and add it again.
 
-# Работа
+# Daily use
 
-- Проверить конфиг: `kanata --check -c kanata/kanata.kbd`.
-- Перезапустить после правки: `sudo launchctl kickstart -k system/local.kanata`.
-- Выключить: `sudo launchctl bootout system/local.kanata`.
-- Лог: `/Library/Logs/Kanata/kanata.log`.
-- Пауза (все клавиши обычные, слой `off`): `ikmac kbd pause`, снять — `ikmac kbd resume`, переключить — `ikmac kbd toggle`; там же `ikmac kbd status` (проверки) и `ikmac kbd reload` (перечитать конфиг). Без sudo: ikmac говорит с kanata по TCP, поэтому kanata должна быть запущена с `--port 127.0.0.1:5829` — в `launchd/local.kanata.plist` он уже есть, при ручном запуске добавить. Из Raycast — «Mac Modes» → «Keyboard (kanata)» и «Toggle Keyboard Remap».
+- Check the config: `kanata --check -c kanata/kanata.kbd`.
+- Restart after an edit: `sudo launchctl kickstart -k system/local.kanata`.
+- Turn off: `sudo launchctl bootout system/local.kanata`.
+- Log: `/Library/Logs/Kanata/kanata.log`.
+- Pause (all keys regular, layer `off`): `ikmac kbd pause`, resume — `ikmac kbd resume`, toggle — `ikmac kbd toggle`; also `ikmac kbd status` (checks) and `ikmac kbd reload` (re-read the config). `ikmac` is my separate macOS toolkit, not part of this repository. It talks to kanata over TCP without sudo, so kanata must run with `--port 127.0.0.1:5829`: `launchd/local.kanata.plist` already has it, add it for a manual run. From Raycast — "Mac Modes" → "Keyboard (kanata)" and "Toggle Keyboard Remap".
 
 # Karabiner-Elements
 
-Не ставить: он захватывает клавиатуру и при установке подменяет драйвер своей версией. Если поставился — удалить без драйвера: `sudo bash "/Library/Application Support/org.pqrs/Karabiner-Elements/uninstall_core.sh"`. Его штатный деинсталлятор (меню приложения) удаляет и общий драйвер, после него снова пройти шаг 2.
+Do not install it: it grabs the keyboard and replaces the driver with its own version on install. If it got installed, remove it without the driver: `sudo bash "/Library/Application Support/org.pqrs/Karabiner-Elements/uninstall_core.sh"`. Its regular uninstaller (in the app menu) also removes the shared driver; after it, run step 2 again.
 
-# Картинки раскладки
+# Layout pictures
 
-`python3 kanata/scripts/draw_layout.py` рисует слои из `kanata.kbd` в `kanata/drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Цвета берутся с Glove80: клавиша MacBook красится так же, как клавиша с той же подписью горит на Glove80 (слои Cursor и Base). Рядом с каждым SVG кладётся PNG (его показывает Raycast-команда ikmac «Keyboard Layouts»). После правки `kanata.kbd` или цветов Glove80 перерисовать.
+`python3 kanata/scripts/draw_layout.py` draws the layers from `kanata.kbd` into `kanata/drawings/<layer>.svg` with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Colors come from the Glove80: a MacBook key is painted the same as the key with the same label lights up on the Glove80 (Cursor and Base layers). Each SVG gets a PNG next to it (the ikmac Raycast command "Keyboard Layouts" shows it). Redraw after editing `kanata.kbd` or the Glove80 colors.

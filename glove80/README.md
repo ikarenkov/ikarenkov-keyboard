@@ -1,58 +1,43 @@
-# MoErgo Glove80 — моя конфигурация
+# MoErgo Glove80 — my configuration
 
-Настройка клавиатуры [Glove80](https://www.moergo.com/) (беспроводная split-контурная, на ZMK).
-Большинство раскладки настраивается через веб-редактор, а этот репозиторий хранит **кастомный код**
-(Custom Device-Tree и Custom Defined Behaviors), который проще редактировать вручную.
+Configuration of the [Glove80](https://www.moergo.com/), a wireless split contoured keyboard running ZMK. Most of the layout is edited in the MoErgo web Layout Editor. This folder keeps the layout itself as `layout.json` and the **custom code** (Custom Device-Tree and Custom Defined Behaviors) that is easier to edit by hand.
 
-## Мой сетап
+Symbol keys rely on the "Universal ikarenkov" macOS layout from [`../macos-layout`](../macos-layout/README.md): install it on every Mac the keyboard is used with.
 
-- **Раскладка (Layout Editor):** https://my.moergo.com/glove80/#/layout/user/297b5632-5581-4d83-a77c-d7ca4877bdc4
-- **База наработок:** [sunaku/glove80-keymaps](https://github.com/sunaku/glove80-keymaps)
-  (сайт-зеркало: [sunaku.github.io/moergo-glove80-keyboard.html](https://sunaku.github.io/moergo-glove80-keyboard.html))
-  — «Glorious Engrammer» keymap: слои в стиле Miryoku, home-row mods, magic/adjust-слой.
-- **Прошивка:** кастомная сборка из [moergo-sc/zmk#36](https://github.com/moergo-sc/zmk/pull/36)
-  — **покнопочная (per-key) RGB-подсветка** для индикации активного слоя.
-  Выбирается прямо в настройках редактора (firmware из этого PR). Актуальный релиз v25 пока не ставил.
-- **Браузер для настройки:** Safari.
+## My setup
 
-## Где что лежит
+- **Layout (Layout Editor):** https://my.moergo.com/glove80/#/layout/user/297b5632-5581-4d83-a77c-d7ca4877bdc4
+- **Based on:** [sunaku/glove80-keymaps](https://github.com/sunaku/glove80-keymaps) (site mirror: [sunaku.github.io/moergo-glove80-keyboard.html](https://sunaku.github.io/moergo-glove80-keyboard.html)), the "Glorious Engrammer" keymap: Miryoku-style layers, home row mods, a magic/adjust layer. The layout started from the Glove80 factory layout for macOS.
+- **Firmware:** a custom build from [moergo-sc/zmk#36](https://github.com/moergo-sc/zmk/pull/36) with **per-key RGB** to show the active layer. It is picked right in the editor settings (firmware from that PR). The current v25 release is not installed yet.
+- **Browser for the editor:** Safari.
 
-| Файл | Куда вставляется в Layout Editor | Назначение |
-|------|----------------------------------|------------|
-| [`config/custom-defined-behaviors.dtsi`](config/custom-defined-behaviors.dtsi) | поле **Custom Defined Behaviors** | Кастомные ZMK-поведения (mod-morph, tap-dance, макросы). Инжектится внутрь root-нод. |
-| [`config/custom-device-tree.dtsi`](config/custom-device-tree.dtsi) | поле **Custom Device-Tree** | Переопределение параметров существующих нод (`&mt`, `&caps_word` и т.п.). Инжектится на top-level. |
+## Files
 
-## Воркфлоу: JSON-импорт вместо копипаста
+| File | Layout Editor field | Purpose |
+|------|---------------------|---------|
+| [`config/custom-defined-behaviors.dtsi`](config/custom-defined-behaviors.dtsi) | **Custom Defined Behaviors** | Custom ZMK behaviors (mod-morph, tap-dance, macros). Injected inside the root nodes. |
+| [`config/custom-device-tree.dtsi`](config/custom-device-tree.dtsi) | **Custom Device-Tree** | Overrides of existing nodes (`&mt`, `&caps_word` and so on) and symbol aliases for the Universal layout. Injected at the top level. |
 
-Layout Editor умеет экспортировать/импортировать весь layout как JSON — там же лежат
-`custom_devicetree` и `custom_defined_behaviors` строками, plus реальная раскладка клавиш
-(`layers`) и остальные метаданные.
+## Workflow: JSON import instead of copy-paste
 
-`layout.json` в корне репозитория — **источник правды для раскладки** и единственный файл
-раскладки. Правки идут прямо в него, а роль «черновик против подтверждённого» играет git:
-рабочее дерево — ещё не проверенная правка, `HEAD` — состояние, подтверждённое в браузере.
-Откат — `git checkout layout.json`. Подробные правила — в [CLAUDE.md](CLAUDE.md) и скилле
-`.claude/skills/update-layout/`; при запросе на изменение bind'а клавиши эта автоматика
-используется сама.
+The Layout Editor exports and imports the whole layout as JSON: `custom_devicetree` and `custom_defined_behaviors` as strings, the key layout (`layers`) and other metadata.
 
-[`scripts/build_import_json.py`](scripts/build_import_json.py) подставляет в раскладку
-актуальное содержимое обоих `.dtsi`-файлов — руками копипастить два текстовых поля в
-редакторе не нужно. Он читает вход целиком до открытия выхода, поэтому писать можно прямо
-поверх исходника:
+`layout.json` is the **source of truth for the layout** and the only layout file. Edits go straight into it, and git plays the role of "draft vs confirmed": the working tree is an edit not checked yet, `HEAD` is the state confirmed in the browser. Rollback is `git checkout layout.json`. Detailed rules are in [CLAUDE.md](../CLAUDE.md) and the `.claude/skills/update-layout/` skill; agents use them automatically when asked to change a key binding.
+
+[`scripts/build_import_json.py`](scripts/build_import_json.py) puts the current content of both `.dtsi` files into the layout, so the two text fields never have to be copied into the editor by hand. It reads the whole input before opening the output, so it can write over the source:
 
 ```sh
 python3 scripts/build_import_json.py layout.json layout.json
-python3 scripts/diff_layout.py    # что изменилось против последнего коммита
+python3 scripts/diff_layout.py    # what changed against the last commit
 ```
 
-**Важно:** скрипт трогает только `custom_devicetree`/`custom_defined_behaviors`, а `layers`
-переносит из входного файла как есть. Менять бинды — задача
-[`edit_layer_binding.py`](scripts/edit_layer_binding.py).
+**Important:** the script only touches `custom_devicetree` and `custom_defined_behaviors` and copies `layers` from the input as is. Key bindings are changed by [`edit_layer_binding.py`](scripts/edit_layer_binding.py).
 
-## Шпаргалка по кастомному коду
+## Custom code cheat sheet
 
 ### Custom Defined Behaviors
-Определения внутри блока `behaviors { }`. Пример mod-morph:
+
+Definitions go inside a `behaviors { }` block. A mod-morph example:
 
 ```dts
 behaviors {
@@ -65,14 +50,15 @@ behaviors {
 };
 ```
 
-Привязка к клавише: в редакторе клавиши выбрать **«Custom pseudo-behavior»** и указать `&gresc`.
+To bind it to a key, pick **"Custom pseudo-behavior"** in the key editor and enter `&gresc`.
 
-**Автогенерируемые символы** (использовать вместо хардкода — переживут переименование слоёв/позиций):
-- Слои: `LAYER_<ИмяСлоя>` (напр. `LAYER_Lower`)
-- Позиции клавиш: `POS_LH_<..>` / `POS_RH_<..>` (напр. `POS_LH_T1`)
+**Generated symbols** (use them instead of hardcoded values, they survive renaming layers and positions):
+- Layers: `LAYER_<LayerName>` (for example `LAYER_Lower`)
+- Key positions: `POS_LH_<..>` / `POS_RH_<..>` (for example `POS_LH_T1`)
 
 ### Custom Device-Tree
-Инжектится на верхнем уровне — основное назначение переопределять параметры существующих нод через `&label`:
+
+Injected at the top level. Its main purpose is overriding parameters of existing nodes through `&label`:
 
 ```dts
 &mt {
@@ -84,29 +70,33 @@ behaviors {
 };
 ```
 
-> Определять новые behaviors здесь **не рекомендуется** — для этого есть Custom Defined Behaviors.
+> Defining new behaviors here is **not recommended**: Custom Defined Behaviors is meant for that.
 
-### RGB-подсветка (из PR #36)
-Новые bindings, доступные с кастомной прошивкой:
+### RGB (from PR #36)
 
-| Binding | Назначение |
-|---------|-----------|
-| `&ug COLOR` | задать цвет underglow напрямую |
-| `&ug_nl COLOR_OFF COLOR_ON` | индикатор NumLock |
-| `&ug_cl COLOR_OFF COLOR_ON` | индикатор CapsLock |
-| `&ug_sl COLOR_OFF COLOR_ON` | индикатор ScrollLock |
-| `&trans` | берёт цвет следующего видимого RGB-слоя в стеке |
+New bindings available with the custom firmware:
 
-Для индикаторов на split-клавиатуре нужен `CONFIG_ZMK_SPLIT_PERIPHERAL_HID_INDICATORS`.
-Для батареи полезен `ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE` (гасит подсветку по таймауту простоя).
+| Binding | Purpose |
+|---------|---------|
+| `&ug COLOR` | set the underglow color directly |
+| `&ug_nl COLOR_OFF COLOR_ON` | NumLock indicator |
+| `&ug_cl COLOR_OFF COLOR_ON` | CapsLock indicator |
+| `&ug_sl COLOR_OFF COLOR_ON` | ScrollLock indicator |
+| `&trans` | takes the color of the next visible RGB layer in the stack |
 
-## Полезные ссылки
+Indicators on a split keyboard need `CONFIG_ZMK_SPLIT_PERIPHERAL_HID_INDICATORS`. For the battery, `ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE` is useful: it turns the lights off after an idle timeout.
+
+## Useful links
 
 - [MoErgo Docs — Custom Defined Behaviors](https://docs.moergo.com/layout-editor-guide/advanced-usage-custom-defined-behaviors/)
 - [MoErgo Docs — Custom Device-Tree](https://docs.moergo.com/layout-editor-guide/advanced-usage-custom-device-tree/)
-- [Официальный glove80-zmk-config](https://github.com/moergo-sc/glove80-zmk-config)
-- [Документация ZMK](https://zmk.dev/docs)
+- [Official glove80-zmk-config](https://github.com/moergo-sc/glove80-zmk-config)
+- [ZMK documentation](https://zmk.dev/docs)
 
-## Картинки раскладки
+## Layout pictures
 
-`python3 scripts/draw_layout.py` (из `glove80/`) рисует слои из `layout.json` в `drawings/<слой>.svg` через [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Слои сгруппированы в виды (`VIEWS` в скрипте, копия в `drawings/views.json`): `typing` — Base, Cursor, Symbol, Number, Lower, Function; `gaming` — Gaming, где прозрачные клавиши показаны клавишами Base; `system` — Magic. Клавиши раскрашены в те же цвета, что горят на клавиатуре: `scripts/rgb_colors.py` читает per-key RGB из `config/custom-device-tree.dtsi`. `--combined` рисует сводную картинку `drawings/combined-typing.svg`, у каждого слоя на клавише свой ряд и свой цвет подписи: сверху Cursor, посередине Base (у home row mods — сам модификатор, буквы бледные), снизу слева Symbol, снизу справа Number. Подписи клавиш — в словарях скрипта; новый алиас из `.dtsi` без подписи нарисуется как есть.
+`python3 scripts/draw_layout.py` (run from `glove80/`) draws the layers from `layout.json` into `drawings/<layer>.svg` with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`uv tool install keymap-drawer`). Layers are grouped into views (`VIEWS` in the script, a copy in `drawings/views.json`): `typing` — Base, Cursor, Symbol, Number, Lower, Function; `gaming` — Gaming, where transparent keys show the Base keys; `system` — Magic. Keys are painted in the colors they light up with on the keyboard: `scripts/rgb_colors.py` reads per-key RGB from `config/custom-device-tree.dtsi`. `--combined` draws the summary picture `drawings/combined-typing.svg` with every layer in its own row and label color: Cursor on top, Base in the middle (home row mods show the modifier, letters are pale), Symbol bottom left, Number bottom right. Key labels live in the script dictionaries; a new alias from a `.dtsi` without a label is drawn as is.
+
+## License
+
+My work is under the [MIT license](../LICENSE). The `UPSTREAM` section of `config/custom-defined-behaviors.dtsi` (and its copy in `layout.json`) is adapted from sunaku's Glorious Engrammer under the ISC license: [`LICENSE-sunaku`](LICENSE-sunaku).
