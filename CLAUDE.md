@@ -11,8 +11,8 @@
   Меняешь HRM или Cursor на Glove80 — спроси, переносить ли правку в `kanata/kanata.kbd`.
 - **`macos-layout/`** — macOS-раскладка «Universal ikarenkov» (копия Universal Layout 1.8
   от tonsky с правками). Символьные алиасы в `glove80/config/custom-device-tree.dtsi` рассчитаны
-  на неё. Установленная копия — `~/Library/Keyboard Layouts`; правишь раскладку — обнови обе
-  и таблицу изменений в [macos-layout/README.md](macos-layout/README.md).
+  на неё. Установленная копия — `~/Library/Keyboard Layouts`; правишь раскладку — обнови обе,
+  таблицу изменений в [macos-layout/README.md](macos-layout/README.md) и картинки (скилл `draw-layout`).
 - **Картинки раскладок** (`glove80/drawings/`, `kanata/drawings/`) генерируются скриптами,
   руками не правятся — скилл `draw-layout`.
 

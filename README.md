@@ -4,6 +4,8 @@ My keyboard setup for macOS. A [MoErgo Glove80](https://www.moergo.com/) split k
 
 ![Glove80 typing layers](glove80/drawings/combined-typing.png)
 
+Each key shows four layers, explained in the title line: Base in the middle, ▲ Cursor on top, ◣ Symbol bottom left, ◢ Number bottom right. Key colors are the per-key RGB the keyboard lights up with.
+
 | Folder | What | Based on |
 |---|---|---|
 | [`glove80/`](glove80/README.md) | Glove80 layout (ZMK) for the MoErgo Layout Editor: `layout.json` plus custom device-tree code, scripts to edit and draw it | [sunaku/glove80-keymaps](https://github.com/sunaku/glove80-keymaps) "Glorious Engrammer", Glove80 factory macOS layout |

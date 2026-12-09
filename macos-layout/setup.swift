@@ -16,7 +16,11 @@
 //      Old copies with the same bundle identifier (the original
 //      Universal.bundle, an earlier renamed copy) go to the Trash.
 //   2. Enable both Universal layouts and switch to English.
-//   3. Remove every other keyboard layout. macOS keeps one built-in
+//   3. Language switching keys: F19 selects the previous input source (the
+//      Glove80 language key sends F19, Cmd+Space stays free for Raycast and
+//      Ctrl+Space for IDE completion), and a tap of fn/Globe on the built-in
+//      keyboard changes the input source.
+//   4. Remove every other keyboard layout. macOS keeps one built-in
 //      ASCII-capable layout (usually ABC) and refuses to disable it while it
 //      is the only Apple one, so the script uses the workaround from the
 //      tonsky/Universal-Layout README: enable Vietnamese Simple Telex, remove
@@ -76,6 +80,7 @@ let layoutsDir = FileManager.default.homeDirectoryForCurrentUser.appendingPathCo
 let target = layoutsDir.appendingPathComponent(bundleName)
 let fm = FileManager.default
 var replacedBundle = false
+var notes: [String] = []
 
 if !fm.fileExists(atPath: source.path) {
     print("Bundle not found next to the script: \(source.path)")
@@ -129,7 +134,44 @@ for wanted in keep where !enabledBefore.contains(wanted) {
 }
 run("select", keep[0]) { TISSelectInputSource($0) }
 
-// 3. Every other enabled keyboard layout goes.
+// 3. Language switching keys.
+// Symbolic hotkey 60 is "Select the previous input source"; F19 is virtual key
+// 80, and macOS stores F-keys with the function-key flag (0x800000).
+let hotkeysDomain = "com.apple.symbolichotkeys" as CFString
+let f19 = ["enabled": true,
+           "value": ["parameters": [65535, 80, 8388608], "type": "standard"]] as [String: Any]
+var hotkeys = (CFPreferencesCopyAppValue("AppleSymbolicHotKeys" as CFString, hotkeysDomain) as? [String: Any]) ?? [:]
+if !NSDictionary(dictionary: hotkeys["60"] as? [String: Any] ?? [:]).isEqual(to: f19) {
+    if dryRun {
+        print("would set F19 as \"Select the previous input source\"")
+    } else {
+        hotkeys["60"] = f19
+        CFPreferencesSetAppValue("AppleSymbolicHotKeys" as CFString, hotkeys as CFDictionary, hotkeysDomain)
+        CFPreferencesAppSynchronize(hotkeysDomain)
+        // makes the running system pick up the new shortcut without logging out
+        let activate = Process()
+        activate.executableURL = URL(fileURLWithPath:
+            "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings")
+        activate.arguments = ["-u"]
+        try? activate.run()
+        activate.waitUntilExit()
+        print("set F19 as \"Select the previous input source\"")
+    }
+}
+// AppleFnUsageType: 0 Do Nothing, 1 Change Input Source, 2 Show Emoji & Symbols, 3 Start Dictation
+let toolboxDomain = "com.apple.HIToolbox" as CFString
+if (CFPreferencesCopyAppValue("AppleFnUsageType" as CFString, toolboxDomain) as? Int) != 1 {
+    if dryRun {
+        print("would set \"Press fn/Globe key to\" to Change Input Source")
+    } else {
+        CFPreferencesSetAppValue("AppleFnUsageType" as CFString, 1 as CFNumber, toolboxDomain)
+        CFPreferencesAppSynchronize(toolboxDomain)
+        notes.append("\"Press fn/Globe key to\" is now Change Input Source: log out and back in to apply it.")
+        print("set \"Press fn/Globe key to\" to Change Input Source")
+    }
+}
+
+// 4. Every other enabled keyboard layout goes.
 let extras = sources(includeAllInstalled: false).filter { source in
     property(source, kTISPropertyInputSourceType) == (kTISTypeKeyboardLayout as String)
         && !keep.contains(id(source))
@@ -137,8 +179,9 @@ let extras = sources(includeAllInstalled: false).filter { source in
 
 func finish() -> Never {
     if replacedBundle && !dryRun {
-        print("Installed layouts changed: log out and back in so macOS loads them.")
+        notes.append("Installed layouts changed: log out and back in so macOS loads them.")
     }
+    notes.forEach { print($0) }
     exit(0)
 }
 
@@ -147,7 +190,7 @@ if extras.isEmpty {
     finish()
 }
 
-// 4. Simple Telex in, extras out, Simple Telex out (unless it was there before).
+// 5. Simple Telex in, extras out, Simple Telex out (unless it was there before).
 let telexWasEnabled = enabledBefore.contains(telex)
 let telexParentWasEnabled = enabledBefore.contains(telexParent)
 if !telexParentWasEnabled { run("enable", telexParent) { TISEnableInputSource($0) } }
@@ -160,7 +203,7 @@ if !telexParentWasEnabled { run("disable", telexParent) { TISDisableInputSource(
 
 if dryRun { finish() }
 
-// 5. Report what is left; fail if macOS kept something.
+// 6. Report what is left; fail if macOS kept something.
 let left = sources(includeAllInstalled: false).filter { source in
     property(source, kTISPropertyInputSourceType) == (kTISTypeKeyboardLayout as String)
 }.map(id)

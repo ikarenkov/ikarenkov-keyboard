@@ -1,6 +1,6 @@
 ---
 name: draw-layout
-description: Redraw or change the SVG pictures of the keyboard layouts (Glove80 layers, the combined typing picture, kanata on the MacBook) made with keymap-drawer. Use after any change to glove80/layout.json, glove80/config/*.dtsi or kanata/kanata.kbd, and when the user asks to change how the pictures look, add a view or a combined picture, or a label on a picture is wrong.
+description: Redraw or change the SVG pictures of the keyboard layouts (Glove80 layers, the combined typing picture, kanata on the MacBook, the Universal ikarenkov macOS layouts) made with keymap-drawer. Use after any change to glove80/layout.json, glove80/config/*.dtsi, kanata/kanata.kbd or macos-layout/*.keylayout, and when the user asks to change how the pictures look, add a view or a combined picture, or a label on a picture is wrong.
 ---
 
 # Draw keyboard layouts
@@ -13,10 +13,11 @@ Pictures are generated, never edited by hand. Two scripts, both on top of
 | `glove80/scripts/draw_layout.py` | `glove80/layout.json` + per-key RGB from `glove80/config/custom-device-tree.dtsi` | `glove80/drawings/<Layer>.svg`, `views.json` |
 | `glove80/scripts/draw_layout.py --combined` | same | `glove80/drawings/combined-typing.svg` |
 | `kanata/scripts/draw_layout.py` | `kanata/kanata.kbd` + Glove80 colors | `kanata/drawings/<layer>.svg` |
+| `macos-layout/scripts/draw_layout.py` | `.keylayout` files of the bundle + kanata colors | `macos-layout/drawings/<Language>.png` (English, Russian) |
 
 ```sh
 cd glove80 && python3 scripts/draw_layout.py && python3 scripts/draw_layout.py --combined
-cd .. && python3 kanata/scripts/draw_layout.py
+cd .. && python3 kanata/scripts/draw_layout.py && python3 macos-layout/scripts/draw_layout.py
 ```
 
 Every SVG gets a `.png` next to it (`write_png()`, `rsvg-convert -z 2 -b white`): ikmac's Raycast
@@ -40,6 +41,27 @@ Commit drawings together with the change they show.
   kanata keys take the color of the Glove80 key with the same label (Cursor first, then Base).
 - **Views.** `VIEWS` groups layers (typing / gaming / system). Gaming resolves `&trans` to the
   Base key (`RESOLVE_TRANS`), otherwise half the picture is ▽.
+
+## Every picture explains itself
+
+A picture that puts more than one thing on a key says what each place means, on the picture
+itself, so it reads the same in a README and in Raycast:
+
+- Corner legends are explained in the **title line**: the layer name keymap-drawer prints on top
+  carries `▲ <what> · ◣ <what> · ◢ <what>` (`SLOT_MARK`). The marks and text colors are shared by
+  the Glove80 combined picture and the macOS layouts (`COMBINED`, `LEGEND`), so ▲ ◣ ◢ always mean
+  top, bottom left, bottom right.
+- A new kind of legend gets its line in the title, not a paragraph somewhere in a README.
+- The README that embeds a picture repeats the legend in one sentence under it.
+
+## macOS layout pictures
+
+`macos-layout/scripts/draw_layout.py` parses the `.keylayout` XML (control-character references
+are stripped first: XML 1.0 rejects them) and resolves the modifier map, `baseMapSet` inheritance
+and dead-key actions (`◌` + terminator). Middle — plain key, letters as capitals; ▲ Shift (left out
+when it is just the capital); ◣ Option; ◢ Shift+Option. Keys are colored by their US cap through
+the kanata script (`colored`, `glove80_colors`), corners placed by the Glove80 `move_corners`.
+Only the PNGs are committed: the READMEs show them, the SVGs are ignored.
 
 ## Combined picture
 

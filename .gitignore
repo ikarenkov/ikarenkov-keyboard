@@ -17,3 +17,6 @@ __pycache__/
 *.json
 # ...кроме канонического трекаемого снэпшота раскладки
 !layout.json
+
+# Картинки macOS-раскладок: в README идут PNG, SVG генерируется заново
+macos-layout/drawings/*.svg

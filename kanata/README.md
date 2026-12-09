@@ -10,6 +10,12 @@ Symbols come from the "Universal ikarenkov" macOS layout: [`../macos-layout`](..
 
 # Layout
 
+![kanata base layer](drawings/base.png)
+
+![kanata Cursor layer](drawings/cursor.png)
+
+The small legend under a home row key is the modifier it gives when held.
+
 ## Home row mods
 
 A S D F / J K L ; — Ctrl Opt Cmd Shift / Shift Cmd Opt Ctrl, with the same timings and misfire protection as on the Glove80. Details are in the header of `kanata.kbd`.
