@@ -14,7 +14,7 @@ Layer pictures are drawn with [keymap-drawer](https://github.com/caksoylar/keyma
 
 # Setting up a new Mac
 
-1. **Keyboard layout.** Install "Universal ikarenkov": [`macos-layout/README.md`](macos-layout/README.md#install). Both keyboards rely on it: the Glove80 symbol keys send Option combinations that only this layout turns into the right characters.
+1. **Keyboard layout.** Install "Universal ikarenkov": [`macos-layout/README.md`](macos-layout/README.md#install). One command: `swift macos-layout/setup.swift`; run it again whenever ABC comes back. Both keyboards rely on it: the Glove80 symbol keys send Option combinations that only this layout turns into the right characters.
 2. **Glove80.** Nothing to do, the layout lives in the keyboard firmware.
 3. **Built-in keyboard.** Install kanata: [`kanata/README.md`](kanata/README.md#install-on-a-new-mac). It needs admin rights and a system driver extension.
 
