@@ -625,8 +625,18 @@ behaviors {
   //////////////////////////////////////////////////////////////////////////
   //////////////////////////////////////////////////////////////////////////
 
+  // The language keys (Base LH_T6, Gaming LH_C6R1) send F19. macOS binds it
+  // to "Select the previous input source" (Keyboard Shortcuts > Input
+  // Sources; `swift macos-layout/setup.swift` sets it), which keeps Cmd+Space
+  // free for Raycast and Ctrl+Space for IDE completion.
+  //
+  // Not GLOBE: tapping GLOBE alone from a third-party keyboard does not change
+  // the input source on macOS, only Globe+key chords work (zmkfirmware/zmk#947,
+  // #1938) -- tried and flashed in Dec 2026. Globe as a modifier lives on the
+  // Emoji key instead (`emoji_globe` below), so this key stays single-purpose.
+  //
   // macOS applies the input-source switch asynchronously: it is not done the
-  // instant it receives Cmd+Space. If the next keystroke reaches the host
+  // instant it receives the switch key. If the next keystroke reaches the host
   // inside that window it is typed in the OLD layout while everything after
   // it uses the new one -- the "first letter is wrong" bug.
   //
@@ -640,17 +650,34 @@ behaviors {
   //
   //   2. Far more importantly, every key bound to this macro went through a
   //      tap-dance or a hold-tap first. Both have to wait out a decision
-  //      before firing their tap branch, so Cmd+Space left the keyboard late
+  //      before firing their tap branch, so the switch left the keyboard late
   //      and the next keystroke was already right behind it. The language
-  //      keys are now single-purpose bindings -- Cmd+Space goes out on the
+  //      keys are now single-purpose bindings -- the switch goes out on the
   //      keypress itself. That is the bulk of the fix; this delay is only
   //      the backstop for the OS-side part.
   //
   ZMK_MACRO(switch_lang,
     wait-ms = <300>;
     tap-ms = <0>;
-    bindings = <&kp LG(SPACE)>, <&none>;
+    bindings = <&kp F19>, <&none>;
   )
+
+  // Emoji key (Base RH_T3): tap opens the emoji picker (Ctrl+Cmd+Space),
+  // held together with another key it is Globe, for Globe+A (Dock), Globe+N
+  // (notifications), Globe+Q (Quick Note), Globe+Ctrl+arrows (window tiling).
+  // hold-preferred: pressing another key while it is down means Globe at once;
+  // released alone it is the emoji picker, retro-tap keeps a slow press a tap.
+  // The emoji picker opens a window, so waiting for the release costs nothing,
+  // unlike on the language key.
+  // Bind as `&emoji_globe GLOBE LG(LC(SPACE))`.
+  emoji_globe: emoji_globe {
+    compatible = "zmk,behavior-hold-tap";
+    flavor = "hold-preferred";
+    tapping-term-ms = <200>;
+    retro-tap;
+    #binding-cells = <2>;
+    bindings = <&kp>, <&kp>;
+  };
   skq: sticky_key_quick_release {
     compatible = "zmk,behavior-sticky-key";
     label = "STICKY_KEY_QUICK_RELEASE";

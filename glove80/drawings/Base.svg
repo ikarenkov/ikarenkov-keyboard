@@ -380,6 +380,7 @@ rect.c-ffffff { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1.5; }</style>
 <g transform="translate(550, 399) rotate(-60.0)" class="key c-ff00ff keypos-55">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ff00ff"/>
 <text x="0" y="0" class="key c-ff00ff tap">Emoji</text>
+<text x="0" y="24" class="key c-ff00ff hold">Globe</text>
 </g>
 <g transform="translate(588, 350) rotate(-45.0)" class="key c-ffffff keypos-56">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key c-ffffff"/>

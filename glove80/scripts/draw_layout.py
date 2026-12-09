@@ -155,6 +155,8 @@ def binding_label(binding):
         return {"t": key_label(args[1]), "h": layer_name(args[0])}
     if head == "&shift_flexible_cursor":
         return {"t": "⇧ sticky", "h": layer_name(args[0])}
+    if head == "&emoji_globe":
+        return {"t": "Emoji", "h": "Globe"}
     if head == "&shift_caps_word":
         return {"t": "⇧", "h": "Caps word"}
     if head == "&bt":
